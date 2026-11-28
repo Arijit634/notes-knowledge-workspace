@@ -5,7 +5,7 @@
     "amd64",
     "arm64"
   ],
-  "productionSourceSha256": "618a263645550f458bed338e3ad692c833d33c91f8b171a45ad35c5fec0e3576",
+  "productionSourceSha256": "a2d15acda1e651676d6d3c3998ce55ab46ba6f9d60c5a3db2b23af37c569bf45",
   "findings": [
     {
       "VulnerabilityID": "CVE-2011-3374",
@@ -6246,6 +6246,122 @@
       "compensatingControls": "Require the exact source/package/image, all named measured controls and regression provenance. Preserve the original scanner findings and severities; missing, changed or expired evidence blocks release.",
       "remediationTarget": "Reassess the stable upstream release or merged vendor patch and qualify the exact new image by2026-11-29; no unreviewed patch or severity suppression.",
       "vendorEvidenceSha256": "155590400deab2dc5dd931b84e2d52bb0aa132a82390f7806299b31147a08a7a"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-137898",
+      "PkgName": "libpam-modules",
+      "InstalledVersion": "1.7.0-5",
+      "FixedVersion": null,
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-137898",
+      "kind": "unreachable-precondition",
+      "rationale": "The primary advisory rates local privilege escalation HIGH and requires libeconf with an unset vendor directory plus an administrator invoking a privileged PAM command from attacker-controlled cwd. The exact service image runs UID65533, ships no setuid/setgid files, removes the login executable, and uses application Argon2/OIDC rather than PAM. Its package inventory contains no libeconf package. No fixed PAM release or patch is claimed; preserve the raw LOW scanner severity and separate CNA assessment.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "publicDenialQualified",
+        "loginAbsent"
+      ],
+      "references": [
+        "https://github.com/CVEProject/cvelistV5/blob/0b9f34b407cb8a436245d7d69482a26038b9dc0b/cves/2026/137xxx/CVE-2026-137898.json",
+        "https://github.com/linux-pam/linux-pam/pull/1070"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-11-28",
+      "expiresOn": "2026-11-29",
+      "compensatingControls": "Require exact package/source/image and every measured control; no privileged PAM administrative entry, raw findings retained, changed or missing evidence blocks promotion.",
+      "remediationTarget": "Reassess the released vendor correction and actual applicability by2026-11-29; do not describe the open upstream proposal as installed.",
+      "vendorEvidenceSha256": "cca56623ff1d7a75c834635258a2c389e5fa5ed42fbd6101dc3467d61ba25bd5"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-137898",
+      "PkgName": "libpam-modules-bin",
+      "InstalledVersion": "1.7.0-5",
+      "FixedVersion": null,
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-137898",
+      "kind": "unreachable-precondition",
+      "rationale": "The primary advisory rates local privilege escalation HIGH and requires libeconf with an unset vendor directory plus an administrator invoking a privileged PAM command from attacker-controlled cwd. The exact service image runs UID65533, ships no setuid/setgid files, removes the login executable, and uses application Argon2/OIDC rather than PAM. Its package inventory contains no libeconf package. No fixed PAM release or patch is claimed; preserve the raw LOW scanner severity and separate CNA assessment.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "publicDenialQualified",
+        "loginAbsent"
+      ],
+      "references": [
+        "https://github.com/CVEProject/cvelistV5/blob/0b9f34b407cb8a436245d7d69482a26038b9dc0b/cves/2026/137xxx/CVE-2026-137898.json",
+        "https://github.com/linux-pam/linux-pam/pull/1070"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-11-28",
+      "expiresOn": "2026-11-29",
+      "compensatingControls": "Require exact package/source/image and every measured control; no privileged PAM administrative entry, raw findings retained, changed or missing evidence blocks promotion.",
+      "remediationTarget": "Reassess the released vendor correction and actual applicability by2026-11-29; do not describe the open upstream proposal as installed.",
+      "vendorEvidenceSha256": "cca56623ff1d7a75c834635258a2c389e5fa5ed42fbd6101dc3467d61ba25bd5"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-137898",
+      "PkgName": "libpam-runtime",
+      "InstalledVersion": "1.7.0-5",
+      "FixedVersion": null,
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-137898",
+      "kind": "unreachable-precondition",
+      "rationale": "The primary advisory rates local privilege escalation HIGH and requires libeconf with an unset vendor directory plus an administrator invoking a privileged PAM command from attacker-controlled cwd. The exact service image runs UID65533, ships no setuid/setgid files, removes the login executable, and uses application Argon2/OIDC rather than PAM. Its package inventory contains no libeconf package. No fixed PAM release or patch is claimed; preserve the raw LOW scanner severity and separate CNA assessment.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "publicDenialQualified",
+        "loginAbsent"
+      ],
+      "references": [
+        "https://github.com/CVEProject/cvelistV5/blob/0b9f34b407cb8a436245d7d69482a26038b9dc0b/cves/2026/137xxx/CVE-2026-137898.json",
+        "https://github.com/linux-pam/linux-pam/pull/1070"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-11-28",
+      "expiresOn": "2026-11-29",
+      "compensatingControls": "Require exact package/source/image and every measured control; no privileged PAM administrative entry, raw findings retained, changed or missing evidence blocks promotion.",
+      "remediationTarget": "Reassess the released vendor correction and actual applicability by2026-11-29; do not describe the open upstream proposal as installed.",
+      "vendorEvidenceSha256": "cca56623ff1d7a75c834635258a2c389e5fa5ed42fbd6101dc3467d61ba25bd5"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-137898",
+      "PkgName": "libpam0g",
+      "InstalledVersion": "1.7.0-5",
+      "FixedVersion": null,
+      "Severity": "LOW",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-137898",
+      "kind": "unreachable-precondition",
+      "rationale": "The primary advisory rates local privilege escalation HIGH and requires libeconf with an unset vendor directory plus an administrator invoking a privileged PAM command from attacker-controlled cwd. The exact service image runs UID65533, ships no setuid/setgid files, removes the login executable, and uses application Argon2/OIDC rather than PAM. Its package inventory contains no libeconf package. No fixed PAM release or patch is claimed; preserve the raw LOW scanner severity and separate CNA assessment.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "publicDenialQualified",
+        "loginAbsent"
+      ],
+      "references": [
+        "https://github.com/CVEProject/cvelistV5/blob/0b9f34b407cb8a436245d7d69482a26038b9dc0b/cves/2026/137xxx/CVE-2026-137898.json",
+        "https://github.com/linux-pam/linux-pam/pull/1070"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-11-28",
+      "expiresOn": "2026-11-29",
+      "compensatingControls": "Require exact package/source/image and every measured control; no privileged PAM administrative entry, raw findings retained, changed or missing evidence blocks promotion.",
+      "remediationTarget": "Reassess the released vendor correction and actual applicability by2026-11-29; do not describe the open upstream proposal as installed.",
+      "vendorEvidenceSha256": "cca56623ff1d7a75c834635258a2c389e5fa5ed42fbd6101dc3467d61ba25bd5"
     }
   ],
   "limits": [

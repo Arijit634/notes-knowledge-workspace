@@ -79,7 +79,6 @@ export function NewNotePage({ auth }: { auth: AuthRuntime }) {
         if (!current()) return
         setFiles(previous => previous.filter(f => f !== file))
       }
-      await auth.queries.invalidateQueries({ queryKey: noteKeys.lists(scope) })
       if (current()) { allowLeave.current = true; navigate(`/notes/${id}`, { replace: true }) }
     } catch (e) {
       if (!current()) return

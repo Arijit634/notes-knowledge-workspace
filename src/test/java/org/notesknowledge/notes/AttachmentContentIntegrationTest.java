@@ -86,7 +86,7 @@ class AttachmentContentIntegrationTest {
     @Autowired SessionRepository<? extends Session> sessions;
     @Autowired AttachmentUploadIntegrationTest.MemoryStore store;
     @Autowired StreamAttachmentContentService streaming;
-    @Autowired NotesRepository notes;
+    @MockitoSpyBean NotesRepository notes;
     @Autowired StrongCoreEtagCodec etags;
     @Autowired PlatformTransactionManager transactionManager;
     @LocalServerPort int port;
@@ -110,7 +110,10 @@ class AttachmentContentIntegrationTest {
     void fullRepresentationIsExactTrustedNoStoreAndCannotExposeCustody(String kind,String type) throws Exception {
         Fixture f=fixture(kind,type,media(type),"synthetic file."+kind);
         var original=row(f.id());long noteRevision=noteRevision(f.note());
+        clearInvocations(notes,attachments);
         var response=getContent(f,null).getResponse();
+        org.mockito.Mockito.verify(notes,org.mockito.Mockito.never()).find(any(),any());
+        org.mockito.Mockito.verify(attachments).content(f.owner(),f.note(),f.id());
         assertThat(response.getStatus()).isEqualTo(200);
         assertThat(response.getContentAsByteArray()).isEqualTo(f.bytes());
         headers(response,f,f.bytes().length);
@@ -251,7 +254,7 @@ class AttachmentContentIntegrationTest {
 
     @Test void unconfiguredRuntimePortFailsClosedAndNeverReturnsEmptyContent() {
         Fixture f=fixture("pdf","application/pdf",payload(100),"synthetic.pdf");
-        var unavailable=new StreamAttachmentContentService(notes,attachments,new AttachmentConfiguration().unavailableAttachmentObjectStore(),etags);
+        var unavailable=new StreamAttachmentContentService(attachments,new AttachmentConfiguration().unavailableAttachmentObjectStore(),etags);
         assertThatThrownBy(()->unavailable.stream(f.owner(),f.note(),f.id(),new MockHttpServletRequest(),new MockHttpServletResponse()))
                 .isInstanceOfSatisfying(ApiFailureException.class,e->assertThat(e.kind()).isEqualTo(ApiFailureException.Kind.SERVICE_UNAVAILABLE));
     }

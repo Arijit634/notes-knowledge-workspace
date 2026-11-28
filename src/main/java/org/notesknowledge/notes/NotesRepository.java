@@ -78,6 +78,20 @@ class NotesRepository {
                 .param("now", Timestamp.from(now)).update();
     }
 
+    NoteRecord createReturning(UUID owner, String title, String markdown, boolean aiEnabled, Instant now) {
+        // PostgreSQL generates the same approved UUIDv7 and returns database truth
+        // without separate ID and post-insert reads. New Notes have no tags.
+        return jdbc().sql("""
+                insert into notes.note (note_id, owner_user_id, title, markdown,
+                    lifecycle_state, pinned, revision, ai_enabled, ai_generation, created_at, updated_at)
+                values (uuidv7(), :owner, :title, :markdown, 'active', false, 1, :aiEnabled, 1, :now, :now)
+                returning note_id, title, markdown, lifecycle_state, pinned, ai_enabled,
+                          created_at, updated_at, revision, ARRAY[]::text[] as tags
+                """).param("owner", owner).param("title", title).param("markdown", markdown)
+                .param("aiEnabled", aiEnabled).param("now", Timestamp.from(now))
+                .query(NotesRepository::map).single();
+    }
+
     Optional<NoteRecord> find(UUID owner, UUID id) {
         return jdbc().sql("""
                 select note_id, title, markdown, lifecycle_state, pinned, ai_enabled,

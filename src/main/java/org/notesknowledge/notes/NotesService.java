@@ -11,7 +11,6 @@ import java.util.HexFormat;
 import java.util.List;
 import java.util.UUID;
 
-import org.notesknowledge.DatabaseUuidV7Generator;
 import org.notesknowledge.websupport.ApiFailureException;
 import org.notesknowledge.websupport.CursorPage;
 import org.notesknowledge.websupport.IfMatchPrecondition;
@@ -34,18 +33,16 @@ class NotesService {
             new OpaqueCursorCodec.SortCode("UPDATED_DESC");
 
     private final NotesRepository repository;
-    private final DatabaseUuidV7Generator ids;
     private final Clock clock;
     private final StrongCoreEtagCodec etags;
     private final IfMatchPrecondition preconditions;
     private final OpaqueCursorCodec cursors;
     private final NoteVersionService versions;
 
-    NotesService(NotesRepository repository, DatabaseUuidV7Generator ids, Clock clock,
+    NotesService(NotesRepository repository, Clock clock,
             StrongCoreEtagCodec etags, IfMatchPrecondition preconditions,
             OpaqueCursorCodec cursors, NoteVersionService versions) {
         this.repository = repository;
-        this.ids = ids;
         this.clock = clock;
         this.etags = etags;
         this.preconditions = preconditions;
@@ -64,9 +61,7 @@ class NotesService {
     EtaggedNote create(UUID owner, String title, String markdown, Boolean override) {
         validateEditor(title, markdown);
         boolean aiEnabled = override != null ? override : repository.preference(owner);
-        UUID id = ids.generate();
-        repository.create(id, owner, title, markdown, aiEnabled, now());
-        return get(owner, id);
+        return etagged(repository.createReturning(owner, title, markdown, aiEnabled, now()));
     }
 
     EtaggedNote get(UUID owner, UUID id) {

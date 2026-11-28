@@ -1026,4 +1026,19 @@ describe('private Notes browser journey', () => {
     expect(window.location.pathname).toBe('/notes')
   })
 
+  it('opens the saved Note without waiting for a Notes-list refresh', async () => {
+    const { auth, calls } = mount('/notes/new', 'authenticated', (method, path) => method === 'POST' && path === '/api/notes'
+      ? json(initial, 201, { ETag: '"e1"', Location: `/api/notes/${id}` }) : undefined)
+    await screen.findByRole('dialog', { name: 'New note' })
+    await waitFor(() => expect((screen.getByRole('checkbox', { name: 'Use this note with AI' }) as HTMLInputElement).disabled).toBe(false))
+    let finish!: () => void
+    const refresh = vi.spyOn(auth.queries, 'invalidateQueries').mockImplementation(() => new Promise<void>(resolve => { finish = resolve }))
+    fireEvent.change(screen.getByLabelText('Title'), { target: { value: 'Saved title' } })
+    fireEvent.click(screen.getByRole('button', { name: 'Create note' }))
+    await waitFor(() => expect(window.location.pathname).toBe(`/notes/${id}`))
+    expect(refresh).toHaveBeenCalledTimes(1)
+    expect(calls.filter(c => c.method === 'POST' && c.path === '/api/notes')).toHaveLength(1)
+    finish()
+  })
+
 })
