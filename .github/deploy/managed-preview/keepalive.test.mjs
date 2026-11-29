@@ -16,9 +16,9 @@ test('one credential-free bounded status fetch and no body retention', async () 
   const time = stamp('09:00'); let calls = 0; let cancelled = 0;
   const result = await heartbeat({ scheduledTime: time }, { ENABLED: 'true' }, async (url, options) => {
     calls++;
-    assert.equal(url, 'https://nkw-arijit634.mytunnel.org/_preview/live');
+    assert.equal(url, 'https://nkw-arijit634.mytunnel.org/_preview/live?monitor=availability');
     assert.equal(options.method, 'GET'); assert.equal(options.redirect, 'manual');
-    assert.equal(options.credentials, 'omit'); assert.deepEqual(options.headers, { Accept: 'application/json' });
+    assert.equal(options.credentials, 'omit'); assert.deepEqual(options.headers, { Accept: 'application/json', 'Cache-Control': 'no-cache' });
     assert.equal(options.body, undefined); assert.ok(options.signal instanceof AbortSignal);
     return { status: 200, headers: new Headers({ 'Content-Type': 'application/json' }), body: { cancel: async () => { cancelled++; } } };
   }, time);

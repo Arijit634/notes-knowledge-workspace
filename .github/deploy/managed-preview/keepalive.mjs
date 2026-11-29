@@ -1,5 +1,8 @@
 // Status-only heartbeat. It carries no application credentials or user data.
-const LIVE_URL = 'https://nkw-arijit634.mytunnel.org/_preview/live';
+// Keep the external visit distinct from the hosting platform's own health URL.
+// The exact Nginx liveness location still forwards only to the same stateless
+// handler. The fixed marker carries no identity and never wakes the database.
+const LIVE_URL = 'https://nkw-arijit634.mytunnel.org/_preview/live?monitor=availability';
 const MAX_DELAY_MS = 120_000;
 class LivenessFailure extends Error {
   constructor(status, type, cache) {
@@ -22,7 +25,7 @@ export async function heartbeat(event, env, fetcher = fetch, now = Date.now()) {
       now < event.scheduledTime || now - event.scheduledTime > MAX_DELAY_MS) return 'skipped';
   const response = await fetcher(LIVE_URL, {
     method: 'GET', redirect: 'manual', credentials: 'omit', cache: 'no-store',
-    signal: AbortSignal.timeout(8_000), headers: { Accept: 'application/json' },
+    signal: AbortSignal.timeout(8_000), headers: { Accept: 'application/json', 'Cache-Control': 'no-cache' },
   });
   // Do not follow redirects or retain response bodies, including failures.
   if (response.body) await response.body.cancel();
