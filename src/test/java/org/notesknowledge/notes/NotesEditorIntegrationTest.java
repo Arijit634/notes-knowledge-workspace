@@ -88,6 +88,27 @@ class NotesEditorIntegrationTest {
     }
 
     @Test
+    void creationReturnsDatabaseGeneratedCoreWithoutIdOrPostInsertRoundTrips() throws Exception {
+        UUID user = account();
+        Browser owner = browser(user, "ROLE_USER");
+        org.mockito.Mockito.clearInvocations(noteRepository);
+        var created = createNote(owner);
+        var value = json.readTree(body(created));
+        UUID id = UUID.fromString(value.get("id").asText());
+        assertThat(id.version()).isEqualTo(7);
+        assertThat(value.get("tags").size()).isZero();
+        org.mockito.Mockito.verify(noteRepository).createReturning(
+                org.mockito.ArgumentMatchers.eq(user), org.mockito.ArgumentMatchers.anyString(),
+                org.mockito.ArgumentMatchers.anyString(), org.mockito.ArgumentMatchers.anyBoolean(),
+                org.mockito.ArgumentMatchers.any(Instant.class));
+        org.mockito.Mockito.verify(noteRepository, org.mockito.Mockito.never()).find(user, id);
+        var loaded = mvc.perform(get("/api/notes/" + id).cookie(owner.cookie())).andExpect(status().isOk()).andReturn();
+        assertThat(json.readTree(body(loaded))).isEqualTo(value);
+        assertThat(loaded.getResponse().getHeader("ETag")).isEqualTo(created.getResponse().getHeader("ETag"));
+        assertThat(jdbc.queryForObject("select count(*) from notes.note where note_id=? and owner_user_id=?", Integer.class, id, user)).isEqualTo(1);
+    }
+
+    @Test
     void aiTransitionsHaveFreshGenerationsAndCurrentNoopsButNeverSaveContent() throws Exception {
         UUID user = account();
         Browser owner = browser(user, "ROLE_USER");

@@ -30,21 +30,21 @@ import org.springframework.transaction.annotation.Transactional;
 class StreamAttachmentContentService {
     private static final Logger LOG = LoggerFactory.getLogger(StreamAttachmentContentService.class);
     private static final Set<String> TYPES = Set.of("image/png", "image/jpeg", "audio/wav", "video/mp4", "application/pdf");
-    private final NotesRepository notes;
     private final AttachmentRepository attachments;
     private final PrivateAttachmentObjectStore store;
     private final StrongCoreEtagCodec etags;
 
-    StreamAttachmentContentService(NotesRepository notes, AttachmentRepository attachments,
+    StreamAttachmentContentService(AttachmentRepository attachments,
             PrivateAttachmentObjectStore store, StrongCoreEtagCodec etags) {
-        this.notes = notes; this.attachments = attachments; this.store = store; this.etags = etags;
+        this.attachments = attachments; this.store = store; this.etags = etags;
     }
 
     @Transactional(propagation = Propagation.NEVER)
     public void stream(UUID owner, UUID note, UUID attachment, HttpServletRequest request, HttpServletResponse response) {
         AttachmentContentDescriptor descriptor;
         try {
-            notes.find(owner, note).orElseThrow(StreamAttachmentContentService::missing);
+            // This query includes the same live parent-owner/lifecycle predicate.
+            // Do not load the private Markdown and tags just to stream a file.
             descriptor = attachments.content(owner, note, attachment).orElseThrow(StreamAttachmentContentService::missing);
         } catch (DataAccessException | TransactionException failure) { throw unavailable(); }
         if (descriptor.size() <= 0 || descriptor.reference() == null

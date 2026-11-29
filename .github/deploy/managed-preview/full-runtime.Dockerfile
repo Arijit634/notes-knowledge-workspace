@@ -120,10 +120,13 @@ ARG SOURCE_SHA=unbound
 LABEL org.opencontainers.image.source="https://github.com/Arijit634/notes-knowledge-workspace" \
       org.opencontainers.image.revision="$SOURCE_SHA"
 USER root
-# Keep the security pocket on Ubuntu's origin; release mirrors can lag backports.
+# Use Ubuntu's Azure endpoint for the security pocket when the primary origin
+# is unreachable. Keep Ubuntu signatures and reject security metadata over a day old.
 RUN sed -i -e 's|http://|https://|g' \
     -e 's|https://archive.ubuntu.com/ubuntu|https://mirrors.ocf.berkeley.edu/ubuntu|g' \
     -e 's|https://ports.ubuntu.com/ubuntu-ports|https://mirrors.ocf.berkeley.edu/ubuntu-ports|g' \
+    -e 's|https://security.ubuntu.com/ubuntu|https://azure.archive.ubuntu.com/ubuntu|g' \
+    -e '/^Suites: noble-security$/a Valid-Until-Max: 86400' \
     /etc/apt/sources.list.d/ubuntu.sources \
     && apt-get -o Acquire::Retries=0 -o APT::Update::Error-Mode=any update && apt-get upgrade -y --no-install-recommends \
     && printf '#!/bin/sh\nexit 101\n' > /usr/sbin/policy-rc.d && chmod 755 /usr/sbin/policy-rc.d \
