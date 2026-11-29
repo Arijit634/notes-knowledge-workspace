@@ -45,6 +45,40 @@ test('worker has no public trigger and no retry loop or payload diagnostics', as
   assert.equal(worker.fetch().status, 404);
 });
 
+test('scheduled failure diagnostics use bounded response categories without private values', async () => {
+  const originalFetch = globalThis.fetch, originalWarn = console.warn;
+  const messages = []; let calls = 0;
+  try {
+    console.warn = message => messages.push(JSON.parse(message));
+    globalThis.fetch = async () => {
+      calls++;
+      return { status: 503, headers: new Headers({ 'Content-Type': 'text/html', 'CF-Cache-Status': 'HIT', 'Set-Cookie': 'private-value' }), body: { cancel: async () => {} } };
+    };
+    // Exercise the actual window guard with a fixed, in-window clock.
+    const originalNow = Date.now;
+    try {
+      Date.now = () => stamp('09:00');
+      await worker.scheduled({ scheduledTime: stamp('09:00') }, { ENABLED: 'true' });
+    } finally { Date.now = originalNow; }
+    assert.equal(calls, 1);
+    assert.deepEqual(messages, [{ event: 'preview_liveness_unavailable', kind: 'response', status: 503, content: 'html', cache: 'HIT' }]);
+    assert.equal(JSON.stringify(messages).includes('private-value'), false);
+  } finally { globalThis.fetch = originalFetch; console.warn = originalWarn; }
+});
+
+test('transport diagnostics never expose an arbitrary error message or retry', async () => {
+  const originalFetch = globalThis.fetch, originalWarn = console.warn, originalNow = Date.now;
+  const messages = []; let calls = 0;
+  try {
+    Date.now = () => stamp('09:00');
+    console.warn = message => messages.push(JSON.parse(message));
+    globalThis.fetch = async () => { calls++; throw new Error('private-provider-diagnostic'); };
+    await worker.scheduled({ scheduledTime: stamp('09:00') }, { ENABLED: 'true' });
+    assert.equal(calls, 1);
+    assert.deepEqual(messages, [{ event: 'preview_liveness_unavailable', kind: 'transport', status: 0, content: 'unknown', cache: 'unknown' }]);
+  } finally { globalThis.fetch = originalFetch; console.warn = originalWarn; Date.now = originalNow; }
+});
+
 test('200 hosting HTML or a missing content type never proves application liveness', async () => {
   const time = stamp('09:00');
   for (const type of ['text/html; charset=utf-8', 'application/problem+json', '']) {

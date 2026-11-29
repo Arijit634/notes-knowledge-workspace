@@ -4,7 +4,7 @@
   "architectures": [
     "amd64"
   ],
-  "productionSourceSha256": "a2d15acda1e651676d6d3c3998ce55ab46ba6f9d60c5a3db2b23af37c569bf45",
+  "productionSourceSha256": "c3485c7c25e22c6e67a19808427e8d2f304973f142345ee8337b87a54cb5e769",
   "findings": [
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -26,14 +26,15 @@
         "nsenterAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "5c2d16ac68fa5b0620c9313d4a460b5573ce17d3b6890c40e7f3d759ba809b3e"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-102473",
@@ -54,14 +55,15 @@
         "restrictedLocaleInputs"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-102473.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-102473.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "1d1fe3a102351793e1ea5476959740f9260c9c6a095cdb728bb848b48448c650"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-102474",
@@ -82,14 +84,15 @@
         "restrictedLocaleInputs"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-102474.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-102474.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "931f4231d52575d7ecd94884612d2e460beae60bd0c678403bea8bdc801df1a5"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -111,14 +114,15 @@
         "nsenterAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "5c2d16ac68fa5b0620c9313d4a460b5573ce17d3b6890c40e7f3d759ba809b3e"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2025-29481",
@@ -139,14 +143,15 @@
         "elfBpfNotLinkedInFullBundle"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2025/UBUNTU-CVE-2025-29481.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2025/UBUNTU-CVE-2025-29481.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "9fef33d74622a631b6a0a26a6b271c95b14d3898debf52beac61406b497eec3d"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2025-66382",
@@ -168,14 +173,15 @@
         "boundedFontConfiguration"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2025/UBUNTU-CVE-2025-66382.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2025/UBUNTU-CVE-2025-66382.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "f8bddddfbef83196a25680d8d95ed9f7f08929c5deb5f48edd0b0ef791fed596"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-67693",
@@ -196,14 +202,15 @@
         "gnutlsNotLinkedInFullBundle"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-67693.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-67693.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "4b491055c258649ebda852415db0647eb1d4778cd5e1e7ecf9f06b5398eefad9"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-88647",
@@ -224,14 +231,15 @@
         "gnutlsNotLinkedInFullBundle"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-88647.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-88647.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "4b2d4a2b800e50c1e482086b8052e206cedc51df2c82f430adf5c2172fa2dd49"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-88648",
@@ -252,14 +260,15 @@
         "gnutlsNotLinkedInFullBundle"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-88648.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-88648.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "26753386ddc53ab31f864812867d1d4ec61ac3ff1b39b8da899b96fa110598f6"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-95184",
@@ -280,14 +289,15 @@
         "gnutlsNotLinkedInFullBundle"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-95184.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-95184.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "59ca571feea352d21cfe0a188358c10223486d96e2789224a0c4c8f5ee68a0cb"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-95210",
@@ -308,14 +318,15 @@
         "gnutlsNotLinkedInFullBundle"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-95210.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-95210.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "2e1f9054c2127280b894a5c7aab406e0175f727e9f3d0a70984c953e6b0ee921"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -337,14 +348,15 @@
         "nsenterAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "5c2d16ac68fa5b0620c9313d4a460b5573ce17d3b6890c40e7f3d759ba809b3e"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2025-27091",
@@ -365,15 +377,16 @@
         "upstreamOpenH26426Verified"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
         "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2025/UBUNTU-CVE-2025-27091.json",
-        "https://github.com/cisco/openh264/security/advisories/GHSA-m99q-5j7x-7m9x"
+        "https://github.com/cisco/openh264/security/advisories/GHSA-m99q-5j7x-7m9x",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "55fc61591004f0bd681daaead35b1268158e1b63fa97d69c88bd660ae7b5daa4"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -395,14 +408,15 @@
         "nsenterAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "5c2d16ac68fa5b0620c9313d4a460b5573ce17d3b6890c40e7f3d759ba809b3e"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-40228",
@@ -423,14 +437,15 @@
         "systemdJournaldAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-40228.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-40228.json",
+        "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/40xxx/CVE-2026-40228.json"
       ],
-      "vendorEvidenceSha256": "e42cb86358a1990e2b7a89db0f15e7d1aed1944ffea2099fac32fc8966161a18"
+      "vendorEvidenceSha256": "59a1132c5fb0ae24be8f04f5ced8a930bc857c1aa845ba90c60534cd964961d0"
     },
     {
       "VulnerabilityID": "CVE-2026-40228",
@@ -451,14 +466,15 @@
         "systemdJournaldAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-40228.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-40228.json",
+        "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/40xxx/CVE-2026-40228.json"
       ],
-      "vendorEvidenceSha256": "e42cb86358a1990e2b7a89db0f15e7d1aed1944ffea2099fac32fc8966161a18"
+      "vendorEvidenceSha256": "59a1132c5fb0ae24be8f04f5ced8a930bc857c1aa845ba90c60534cd964961d0"
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -480,14 +496,15 @@
         "nsenterAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "5c2d16ac68fa5b0620c9313d4a460b5573ce17d3b6890c40e7f3d759ba809b3e"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2024-56433",
@@ -508,14 +525,15 @@
         "loginAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2024/UBUNTU-CVE-2024-56433.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2024/UBUNTU-CVE-2024-56433.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "0796fce2de18c11b59597c64d9267c1306f946c602f2028d9111f808a2f670ab"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -537,14 +555,15 @@
         "nsenterAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "5c2d16ac68fa5b0620c9313d4a460b5573ce17d3b6890c40e7f3d759ba809b3e"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2024-56433",
@@ -565,14 +584,15 @@
         "loginAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2024/UBUNTU-CVE-2024-56433.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2024/UBUNTU-CVE-2024-56433.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "0796fce2de18c11b59597c64d9267c1306f946c602f2028d9111f808a2f670ab"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-18477",
@@ -593,14 +613,15 @@
         "tarAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-18477.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-18477.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "e7cc5decde3012278a30ef0a7b9cd0851b59a0ba9f550bee44c07a331908f411"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-18508",
@@ -621,14 +642,15 @@
         "tarAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-18508.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-18508.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "12cec1d08efab06477b28fd06ac8c0485e54e75bebf42e9834260e0a5c070d5d"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -650,14 +672,15 @@
         "nsenterAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "5c2d16ac68fa5b0620c9313d4a460b5573ce17d3b6890c40e7f3d759ba809b3e"
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     },
     {
       "VulnerabilityID": "CVE-2026-121876",
@@ -681,14 +704,15 @@
         "systemdGptAutoGeneratorLegacyAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source/image/package/raw scan and both measured generator absences; reject missing, present, changed or expired evidence. Preserve all raw scanner findings.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-121876.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-121876.json",
+        "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/121xxx/CVE-2026-121876.json"
       ],
-      "vendorEvidenceSha256": "2d20a5352d7f5b51040ba2c5082920dd67a577852acf9d686d974f791708c49d"
+      "vendorEvidenceSha256": "b943490c1062d2939f7eeea507066069476747a649d961588ee1cd125c88e11d"
     },
     {
       "VulnerabilityID": "CVE-2026-121876",
@@ -712,14 +736,15 @@
         "systemdGptAutoGeneratorLegacyAbsent"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source/image/package/raw scan and both measured generator absences; reject missing, present, changed or expired evidence. Preserve all raw scanner findings.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
       "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-121876.json"
+        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-121876.json",
+        "https://github.com/CVEProject/cvelistV5/blob/main/cves/2026/121xxx/CVE-2026-121876.json"
       ],
-      "vendorEvidenceSha256": "2d20a5352d7f5b51040ba2c5082920dd67a577852acf9d686d974f791708c49d"
+      "vendorEvidenceSha256": "b943490c1062d2939f7eeea507066069476747a649d961588ee1cd125c88e11d"
     },
     {
       "VulnerabilityID": "CVE-2026-105712",
@@ -743,14 +768,15 @@
       ],
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-105712",
-        "https://github.com/gpg/gnupg/commit/7a2692fe5e580ae3bbb2a47abc4baaf1af65aa88"
+        "https://github.com/gpg/gnupg/commit/7a2692fe5e580ae3bbb2a47abc4baaf1af65aa88",
+        "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-11-27",
-      "expiresOn": "2026-11-28",
+      "reviewedOn": "2026-11-29",
+      "expiresOn": "2026-12-01",
       "compensatingControls": "Require exact source/package/image binding, both affected-tool path checks and the scoped inventory; retain the raw LOW finding and fail when a tool is present, evidence is missing, or the review expires.",
-      "remediationTarget": "Reassess stable vendor fixes/backports and exact shipped applicability by 2026-11-28; no promotion without fresh artifact, raw scan and all measured controls.",
-      "vendorEvidenceSha256": "4a0481ddab16b27b8f9e0b97337dee510e163fd3bcf7623a4fe3dd779c81f75e"
+      "remediationTarget": "Reassess current vendor fixes and exact shipped applicability by 2026-12-01; require fresh source-bound scans, workload and every measured control before promotion. No package fix is claimed unless independently proved by the existing pinned regression.",
+      "vendorEvidenceSha256": "cead665427c49f0d76fe9dd0ff0933467f19409163109ae4f56579697ace3bc4"
     }
   ]
 }
