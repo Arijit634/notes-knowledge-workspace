@@ -37,6 +37,22 @@ for image in "$deployment" "$qualification"; do
   test "$(docker image inspect --format '{{.Config.User}}' "$image")" = '65533:65533'
   test "$(docker image inspect --format '{{index .Config.Labels "org.opencontainers.image.revision"}}' "$image")" = "$source_sha"
 done
+
+# Exercise the shipped JDK archive with the application's heap/collector. This
+# archive contains only JDK classes, generated before any app or secret is loaded.
+docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+  --memory 256m --cpus 1 --pids-limit 32 --entrypoint /jdk/bin/java "$deployment" \
+  -Xmx160m -XX:+UseSerialGC -Xshare:on -version > "$evidence/class-archive-positive.log" 2>&1
+if docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
+  --memory 256m --cpus 1 --pids-limit 32 --entrypoint /jdk/bin/java "$deployment" \
+  -Xmx160m -XX:+UseSerialGC -Xshare:on -XX:SharedArchiveFile=/missing-archive.jsa -version \
+  > "$evidence/class-archive-negative.log" 2>&1; then
+  echo 'Missing class archive was accepted with sharing required' >&2
+  exit 1
+fi
+grep -F '/missing-archive.jsa' "$evidence/class-archive-negative.log"
+grep -F 'Unable to use shared archive' "$evidence/class-archive-negative.log"
+
 docker run --rm --network none --read-only --cap-drop ALL --security-opt no-new-privileges \
   --entrypoint /bin/sh "$deployment" -c \
   'find /opt/pdf/artifacts/admission -type f -exec sha256sum {} +' > "$evidence/immutable-admission.sha256"

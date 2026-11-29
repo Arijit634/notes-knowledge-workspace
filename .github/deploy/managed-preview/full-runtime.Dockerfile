@@ -51,6 +51,9 @@ RUN mkdir -p /opt/pdf /opt/video /opt/operations /fixtures /provenance /native-d
     && cp -a /opt/pdf/runtime /opt/video/runtime \
     && /jdk/bin/jlink --add-modules java.se,jdk.crypto.ec,jdk.unsupported,jdk.management,jdk.management.agent,jdk.naming.dns,jdk.localedata,jdk.charsets,jdk.zipfs,jdk.security.auth,jdk.jfr,jdk.net \
        --strip-debug --no-header-files --no-man-pages --compress=zip-6 --output /service-runtime \
+    && /service-runtime/bin/java -Xmx160m -XX:+UseSerialGC -Xshare:dump \
+    && test -s /service-runtime/lib/server/classes.jsa \
+    && /service-runtime/bin/java -Xmx160m -XX:+UseSerialGC -Xshare:on -version 2> /provenance/service-cds-version.txt \
     && cp /usr/lib/$(gcc -dumpmachine)/libopenh264.so.2.6.0 /opt/video/tools/libopenh264.so.8 \
     && cp /codec/COPYING.LGPLv2.1 /provenance/ffmpeg-LGPLv2.1 \
     && cp /codec/ffbuild/config.mak /provenance/ffmpeg-config.mak \
