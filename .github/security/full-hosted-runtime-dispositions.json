@@ -4,7 +4,7 @@
   "architectures": [
     "amd64"
   ],
-  "productionSourceSha256": "b6c006f6955275d070d2cd59488fe40e4027a9d28f4c63e89abb2f3997df73c6",
+  "productionSourceSha256": "65a29a110b6f93226095436e448fd608b4891948a04f5a65bf4f3a99fc300fd1",
   "findings": [
     {
       "VulnerabilityID": "CVE-2026-76642",
