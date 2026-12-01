@@ -9,9 +9,11 @@ import hashlib,io,json,pathlib,re,shlex,subprocess,zipfile
 REGEX={'regcomp','regexec','regfree','re_compile_pattern','re_compile_fastmap',
        're_search','re_search_2','re_match','re_match_2','re_set_registers'}
 WIDE=re.compile(r'^(?:__[^ ]*)?(?:v?swscanf|v?fwscanf|v?wscanf)(?:_chk)?$')
+PEM_INFO={'PEM_X509_INFO_read_bio_ex','PEM_X509_INFO_read_bio',
+          'PEM_X509_INFO_read_ex','PEM_X509_INFO_read'}
 
 def references(output):
-    regex=set();wide=set();file_streams=set();glob=set();seccomp=set()
+    regex=set();wide=set();file_streams=set();glob=set();seccomp=set();pem_info=set()
     for line in output.splitlines():
         found=re.search(r'\bUND\s+(\S+)',line)
         if not found:continue
@@ -20,12 +22,14 @@ def references(output):
         if WIDE.fullmatch(name):wide.add(name)
         if name in ('glob','glob64','globfree','globfree64'):glob.add(name)
         if name.startswith('seccomp_'):seccomp.add(name)
+        if name in PEM_INFO:pem_info.add(name)
         # Filebuf construction/vtables and desynchronizing standard streams can
         # reach PR118099. Keep ABI namespaces/version suffixes conservative.
         if name.startswith('_Z') and any(part in name for part in (
                 'basic_filebuf','basic_fstream','basic_ifstream','basic_ofstream',
                 'sync_with_stdio')):file_streams.add(name)
-    return dict(regex=sorted(regex),wideScanf=sorted(wide),cxxFileStreams=sorted(file_streams),glob=sorted(glob),seccomp=sorted(seccomp))
+    return dict(regex=sorted(regex),wideScanf=sorted(wide),cxxFileStreams=sorted(file_streams),
+        glob=sorted(glob),seccomp=sorted(seccomp),pemInfoReaders=sorted(pem_info))
 
 def command(*args):
     result=subprocess.run(args,capture_output=True,timeout=90)
@@ -107,6 +111,7 @@ def audit(image,container,jar,directory,architecture,full,inspect):
         cxxFileStreamConsumers=[r for r in records if r['cxxFileStreams']],
         globImportAuditVersion=1,globConsumers=[r for r in records if r['glob']],
         seccompImportAuditVersion=1,seccompConsumers=[r for r in records if r['seccomp']],
+        pemInfoImportAuditVersion=1,pemInfoConsumers=[r for r in records if r['pemInfoReaders']],
         linkageMentionsLibseccomp='libseccomp.so' in linkage,
         supervisorScriptMatchesSource=supervisor_matches,
         absentOptionalDesktopDependencies=missing,

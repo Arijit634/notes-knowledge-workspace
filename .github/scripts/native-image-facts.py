@@ -7,7 +7,9 @@ EXPAT_SECURITY_PATCHES={
     'bf26290d2f021111cf806753dcb87d165f53571b':'56b71deecec296aba42cd80ebde30215527aec9fa5c3ea183d0a056f2bb1520e',
     '3d77567612994172f9d09b46f31bb604e16fb08d':'42caed50fae3f88186155b0c4280025a89913a83aed2a02986b545e0a8d1e7ed',
     '05075975dc246f5f6c0757d532f22f518850e7af':'89d6e66a1c346ffcb57abfaf5fc6b251b351d6dcc778270e09ea513ab9e4eb89',
-    'accaab524822d6191bc2ddbeeb7f01e0a56c37fc':'1fdb79a47cb5e5c57b5f39f4e462541d2fb5784bf6d4fcdc0496bcbb28e6a2a0'}
+    'accaab524822d6191bc2ddbeeb7f01e0a56c37fc':'1fdb79a47cb5e5c57b5f39f4e462541d2fb5784bf6d4fcdc0496bcbb28e6a2a0',
+    '307189a1aca41873aed81df4640a8f60874fc5e2':'9db33d71c4e09e238ee96e94ce37d6037c6a4a5a4184963ae8db21847b107b27',
+    '37ab297fd1a32f6e22192ab881b24cb46b9abf82':'0d72801b3425e21df43ed248a48457844b1af4bf19aac9480104346aa996d179'}
 FFMPEG_SECURITY_PATCHES={
     '969c7eb091989a664cb7bf66a1f02051cc46cb52':'594a0cbca9527bc1edab7f76679af5a73cee23aadc878e2cc6a9001e22742c45',
     'd1434518fbd03789e3e5dc0657a7a9f1123ce074':'1fd3c8a2b37bb24fe4c8500422090453e18a06634e2647d8fb50216beb5332b8',
@@ -25,6 +27,16 @@ def validate_expat_attribute_regression(negative,regression,source_hash):
         'expat_attribute_probe_source_mismatch')
     return dict(negativeControl=negative,regression=regression,sourceSha256=source_hash)
 
+def validate_expat_entropy_regression(negative,regression,source_hash):
+    require(negative==dict(unpatchedShortReadFailureObserved=True,bytes=16,bytesRead=3,readCalls=1),
+        'expat_entropy_negative_control_missing')
+    require(regression==dict(expatEntropyShortReadRegression=True,cases=6,bytes=16,
+        shortReadsCompleted=True,interruptionsRetried=True,eofAndErrorsFailClosed=True,
+        descriptorAlwaysClosed=True),'expat_entropy_regression_missing')
+    require(source_hash==hashlib.sha256((ROOT/'src/main/native/expat-entropy-regression.c').read_bytes()).hexdigest(),
+        'expat_entropy_probe_source_mismatch')
+    return dict(negativeControl=negative,regression=regression,sourceSha256=source_hash)
+
 def validate_nginx_configuration(edge,source,custody):
     require(edge==source.rstrip(b'\n'),'nginx_configuration_source_mismatch')
     require(custody=='0:0:644','nginx_configuration_custody_mismatch')
@@ -33,8 +45,14 @@ def validate_nginx_configuration(edge,source,custody):
     directives=re.sub(r'(?m)#.*$','',edge.decode('utf-8'))
     require(not re.search(r'(?:^|[;{}])\s*(?:stream|mail|ssl_preread|alias|try_files|include|load_module)\b',
         directives),'unreviewed_nginx_routing_directive')
+    # TLS belongs to the managed edge. In particular, the TLS 1.3 early-data
+    # retry path must remain unavailable, even if a future source edit matches
+    # the packaged configuration exactly.
+    require(not re.search(r'(?:^|[;{}])\s*ssl_\w+\b|(?:^|[;{}])\s*listen\b[^;{}]*\b(?:ssl|quic)\b',
+        directives),'nginx_tls_must_remain_at_managed_edge')
     return dict(nginxConfigurationMatchesSource=True,nginxConfigurationRootOwned=True,
-        nginxConfigurationSha256=hashlib.sha256(edge).hexdigest(),nginxRestrictedRouting=True)
+        nginxConfigurationSha256=hashlib.sha256(edge).hexdigest(),nginxRestrictedRouting=True,
+        nginxHttpOnly=True)
 
 def validate_ffmpeg_security(patches,negative,regression,upstream,config):
     require(patches==FFMPEG_SECURITY_PATCHES,'ffmpeg_security_patch_identity_mismatch')
@@ -60,7 +78,7 @@ def package_inventory(packages):
         require(name not in versions,'duplicate_package_identity')
         versions[name]=dict(version=version,source=source)
     require(versions.get('libfreetype6',{}).get('version')=='2.15.0-0nkw1'
-        and versions.get('libexpat1',{}).get('version')=='2.10.0-0nkw3','security_library_version_mismatch')
+        and versions.get('libexpat1',{}).get('version')=='2.10.0-0nkw4','security_library_version_mismatch')
     return versions
 
 def validate_images(metadata,source):
@@ -129,6 +147,10 @@ def main():
         json.loads(inspect('cat /provenance/media-libraries/expat-attribute-negative.json')),
         json.loads(inspect('cat /provenance/media-libraries/expat-attribute-regression.json')),
         inspect('sha256sum /provenance/media-libraries/expat-attribute-regression.c').split()[0])
+    entropy_regression=validate_expat_entropy_regression(
+        json.loads(inspect('cat /provenance/media-libraries/expat-entropy-negative.json')),
+        json.loads(inspect('cat /provenance/media-libraries/expat-entropy-regression.json')),
+        inspect('sha256sum /provenance/media-libraries/expat-entropy-regression.c').split()[0])
     compatibility='6f71b7c60c0fedd8de8840ebaadd17fd3401b5b33a501655de8d2c7538b74418'
     require(inspect('sha256sum /provenance/media-libraries/expat-2.10-regression-compat.patch').split()[0]==compatibility,
         'expat_regression_compatibility_provenance_mismatch')
@@ -243,6 +265,7 @@ def main():
         packageInventorySha256=hashlib.sha256(packages.encode()).hexdigest(),packages=versions,
         mediaLibraryAbi=abi,expatBackportPatchSha256=backport,alignedAllocationCheck=allocation,
         expatRegressionApiCompatibilitySha256=compatibility,expatAttributeRegression=attribute_regression,
+        expatEntropyRegression=entropy_regression,
         ffmpegSecurity=ffmpeg_security,
         components=components,setuidSetgidFilesAbsent=not privileged,
         fontConfigurationRootOwnedAndNotWritable=not fonts,defaultLocaleInputsRestricted=locale_safe,
