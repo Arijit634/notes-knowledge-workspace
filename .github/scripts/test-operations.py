@@ -27,6 +27,87 @@ reconciliation = load('image_reconciliation', 'reconcile-image-security.py')
 
 
 class ImageReconciliationContracts(unittest.TestCase):
+    def test_pem_info_assessment_rejects_absent_audit_and_any_imported_reader(self):
+        audit=dict(image=self.image,architecture='arm64',selectedRuntimeAndLinkageInspected=True,
+            vulnerableLibcPresent=True,inspectedElfFiles=20,copiedNativeCodeExecuted=False,
+            runtimeCredentialsUsed=False,glibcDeclaredFixed=False,inventorySha256='d'*64,
+            pemInfoImportAuditVersion=1,pemInfoConsumers=[])
+        self.facts['glibcInputAudit']=audit
+        self.assertTrue(reconciliation.controls(self.facts,self.smoke)['opensslPemInfoNotReferenced'])
+        for field in ('pemInfoImportAuditVersion','pemInfoConsumers','inventorySha256'):
+            original=audit.pop(field)
+            with self.subTest(missing=field):self.assertFalse(reconciliation.controls(self.facts,self.smoke)['opensslPemInfoNotReferenced'])
+            audit[field]=original
+        audit['pemInfoConsumers']=[dict(path='BOOT-INF/lib/test.jar!/native.so',pemInfoReaders=['PEM_X509_INFO_read'])]
+        self.assertFalse(reconciliation.controls(self.facts,self.smoke)['opensslPemInfoNotReferenced'])
+
+    def test_full_glob_assessment_accepts_only_two_operator_configuration_consumers(self):
+        audit=dict(image=self.image,architecture='arm64',selectedRuntimeAndLinkageInspected=True,
+            vulnerableLibcPresent=True,inspectedElfFiles=20,copiedNativeCodeExecuted=False,
+            runtimeCredentialsUsed=False,glibcDeclaredFixed=False,inventorySha256='d'*64,
+            globImportAuditVersion=1,globConsumers=[dict(path='/usr/local/bin/redis-server'),dict(path='/usr/sbin/nginx')],
+            supervisorScriptMatchesSource=True)
+        config=dict(nginxConfigurationMatchesSource=True,nginxConfigurationRootOwned=True,
+            nginxRestrictedRouting=True,nginxConfigurationSha256=__import__('hashlib').sha256(
+                (facts.ROOT/'.github/deploy/managed-preview/nginx.conf').read_bytes().replace(b'\r\n',b'\n').rstrip(b'\n')).hexdigest())
+        self.facts.update(glibcInputAudit=audit,fullHostedBundle=config)
+        self.smoke['resourceMeasurements']=[dict(privateListenersLoopbackOnly=True)]
+        control=lambda:reconciliation.controls(self.facts,self.smoke)['glibcGlobConfigurationOnly']
+        self.assertTrue(control())
+        original=copy.deepcopy(audit['globConsumers'])
+        for consumers in (None,[],original[:1],original+[dict(path='/opt/pdf/helper')],
+                          [dict(path='/usr/sbin/nginx'),dict(path='BOOT-INF/lib/test.jar!/native.so')]):
+            audit['globConsumers']=consumers
+            with self.subTest(consumers=consumers):self.assertFalse(control())
+        audit['globConsumers']=original
+        for field in ('globImportAuditVersion','supervisorScriptMatchesSource','inventorySha256'):
+            value=audit.pop(field)
+            with self.subTest(missing=field):self.assertFalse(control())
+            audit[field]=value
+        for field in tuple(config):
+            value=config.pop(field)
+            with self.subTest(config=field):self.assertFalse(control())
+            config[field]=value
+        for observations in ([],[dict(privateListenersLoopbackOnly=False)],[{}]):
+            self.smoke['resourceMeasurements']=observations
+            with self.subTest(observations=observations):self.assertFalse(control())
+
+    def test_http_only_edge_rejects_tls_even_when_packaged_source_matches(self):
+        source=(facts.ROOT/'.github/deploy/managed-preview/nginx.conf').read_bytes().replace(b'\r\n',b'\n').rstrip(b'\n')
+        self.assertTrue(facts.validate_nginx_configuration(source,source,'0:0:644')['nginxHttpOnly'])
+        for directive in (b'ssl_early_data on;',b'listen 443 ssl;',b'listen 443 quic;',
+                          b'ssl_certificate /private/test.pem;'):
+            modified=source+b'\nserver { '+directive+b' }'
+            with self.subTest(directive=directive),self.assertRaisesRegex(ValueError,'nginx_tls_must_remain_at_managed_edge'):
+                facts.validate_nginx_configuration(modified,modified,'0:0:644')
+
+    def test_nginx_early_data_assessment_requires_actual_http_only_configuration(self):
+        config=dict(nginxHttpOnly=True,nginxConfigurationMatchesSource=True,
+            nginxConfigurationRootOwned=True,nginxConfigurationSha256=__import__('hashlib').sha256(
+                (facts.ROOT/'.github/deploy/managed-preview/nginx.conf').read_bytes().replace(b'\r\n',b'\n').rstrip(b'\n')).hexdigest())
+        self.facts['fullHostedBundle']=dict(config)
+        self.assertTrue(reconciliation.controls(self.facts,self.smoke)['nginxTlsEarlyDataUnavailable'])
+        for field,value in config.items():
+            for bad in (None,False if isinstance(value,bool) else '0'*64):
+                self.facts['fullHostedBundle']=dict(config,**{field:bad})
+                with self.subTest(field=field,bad=bad):
+                    self.assertFalse(reconciliation.controls(self.facts,self.smoke)['nginxTlsEarlyDataUnavailable'])
+
+    def test_expat_entropy_fix_requires_real_negative_and_positive_evidence(self):
+        negative=dict(unpatchedShortReadFailureObserved=True,bytes=16,bytesRead=3,readCalls=1)
+        regression=dict(expatEntropyShortReadRegression=True,cases=6,bytes=16,
+            shortReadsCompleted=True,interruptionsRetried=True,eofAndErrorsFailClosed=True,
+            descriptorAlwaysClosed=True)
+        source=__import__('hashlib').sha256((facts.ROOT/'src/main/native/expat-entropy-regression.c').read_bytes()).hexdigest()
+        self.assertTrue(facts.validate_expat_entropy_regression(negative,regression,source)['regression']['shortReadsCompleted'])
+        for field in negative:
+            bad=dict(negative);bad.pop(field)
+            with self.subTest(negative=field),self.assertRaises(ValueError):facts.validate_expat_entropy_regression(bad,regression,source)
+        for field in regression:
+            bad=dict(regression);bad.pop(field)
+            with self.subTest(regression=field),self.assertRaises(ValueError):facts.validate_expat_entropy_regression(negative,bad,source)
+        with self.assertRaises(ValueError):facts.validate_expat_entropy_regression(negative,regression,'0'*64)
+
     def test_expat_attribute_fix_requires_real_negative_and_positive_evidence(self):
         negative=dict(unpatchedDuplicateAttributeGrowthObserved=True,duplicates=8192,cases=2)
         regression=dict(expatDuplicateAttributeRegression=True,duplicates=8192,cases=3,
@@ -128,6 +209,26 @@ class ImageReconciliationContracts(unittest.TestCase):
                 self.run_policy()
         self.facts['expatAttributeRegression']=copy.deepcopy(proof)
         self.facts['expatAttributeRegression']['regression']['firstDeclarationPreserved']=False
+        with self.assertRaisesRegex(ValueError,'required_control_missing'):self.run_policy()
+
+    def test_expat_entropy_assessment_cannot_use_partial_or_unbound_proof(self):
+        self.rule['requiredControls']=['expatEntropyShortReadsVerified']
+        source=__import__('hashlib').sha256((facts.ROOT/'src/main/native/expat-entropy-regression.c').read_bytes()).hexdigest()
+        proof=facts.validate_expat_entropy_regression(
+            dict(unpatchedShortReadFailureObserved=True,bytes=16,bytesRead=3,readCalls=1),
+            dict(expatEntropyShortReadRegression=True,cases=6,bytes=16,shortReadsCompleted=True,
+                interruptionsRetried=True,eofAndErrorsFailClosed=True,descriptorAlwaysClosed=True),source)
+        self.facts['expatEntropyRegression']=proof
+        self.assertTrue(self.run_policy()['releaseSecurityReconciled'])
+        for field in proof:
+            bad=copy.deepcopy(proof);bad.pop(field);self.facts['expatEntropyRegression']=bad
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,'required_control_missing'):self.run_policy()
+        for field in ('shortReadsCompleted','interruptionsRetried','eofAndErrorsFailClosed','descriptorAlwaysClosed'):
+            self.facts['expatEntropyRegression']=copy.deepcopy(proof)
+            self.facts['expatEntropyRegression']['regression'][field]=False
+            with self.subTest(field=field),self.assertRaisesRegex(ValueError,'required_control_missing'):self.run_policy()
+        self.facts['expatEntropyRegression']=copy.deepcopy(proof)
+        self.facts['expatEntropyRegression']['sourceSha256']='0'*64
         with self.assertRaisesRegex(ValueError,'required_control_missing'):self.run_policy()
 
     def test_source_package_unpacker_review_requires_each_affected_component_absent(self):
@@ -508,9 +609,10 @@ class NativeArtifactFactContracts(unittest.TestCase):
         with self.assertRaises(ValueError): facts.validate_images([image],source)
 
     def test_version_facts_reject_old_or_ambiguous_security_libraries(self):
-        packages='libfreetype6:arm64\t2.15.0-0nkw1\tlibfreetype6\nlibexpat1:arm64\t2.10.0-0nkw3\tlibexpat1\n'
+        packages='libfreetype6:arm64\t2.15.0-0nkw1\tlibfreetype6\nlibexpat1:arm64\t2.10.0-0nkw4\tlibexpat1\n'
         self.assertEqual(2,len(facts.package_inventory(packages)))
-        for invalid in (packages.replace('2.10.0-0nkw3','2.7.1-1'),packages.replace('2.10.0-0nkw3','2.10.0-0nkw1'),
+        for invalid in (packages.replace('2.10.0-0nkw4','2.7.1-1'),packages.replace('2.10.0-0nkw4','2.10.0-0nkw1'),
+                        packages.replace('2.10.0-0nkw4','2.10.0-0nkw3'),
                         packages.splitlines()[0],packages+packages.splitlines()[0]+'\n'):
             with self.subTest(invalid=invalid),self.assertRaises(ValueError): facts.package_inventory(invalid)
 

@@ -45,6 +45,23 @@ def controls(facts, smoke):
         'glibcWideScanfNotReferenced':audited and isinstance(wide,list) and not wide,
         'glibcGlobNotReferenced':audited and audit.get('globImportAuditVersion')==1
             and isinstance(audit.get('globConsumers'),list) and not audit['globConsumers'],
+        # The full profile imports glob only for operator-owned configuration
+        # loading in Redis/Nginx. Request data cannot select either config file.
+        # Any new caller still blocks this narrowly scoped assessment.
+        'glibcGlobConfigurationOnly':audited and audit.get('globImportAuditVersion')==1
+            and isinstance(audit.get('globConsumers'),list)
+            and len(audit['globConsumers'])==2
+            and {r.get('path') for r in audit['globConsumers']}=={'/usr/local/bin/redis-server','/usr/sbin/nginx'}
+            and audit.get('supervisorScriptMatchesSource') is True
+            and facts.get('fullHostedBundle',{}).get('nginxRestrictedRouting') is True
+            and facts['fullHostedBundle'].get('nginxConfigurationMatchesSource') is True
+            and facts['fullHostedBundle'].get('nginxConfigurationRootOwned') is True
+            and facts['fullHostedBundle'].get('nginxConfigurationSha256')==hashlib.sha256(
+                (ROOT/'.github/deploy/managed-preview/nginx.conf').read_bytes().replace(b'\r\n',b'\n').rstrip(b'\n')).hexdigest()
+            and bool(smoke['resourceMeasurements'])
+            and all(row.get('privateListenersLoopbackOnly') is True for row in smoke['resourceMeasurements']),
+        'opensslPemInfoNotReferenced':audited and audit.get('pemInfoImportAuditVersion')==1
+            and audit.get('pemInfoConsumers')==[],
         'libseccompNotReferenced':audited and audit.get('seccompImportAuditVersion')==1
             and audit.get('seccompConsumers')==[] and audit.get('linkageMentionsLibseccomp') is False,
         'expatNarrowOutputVerified':facts.get('mediaLibraryAbi',{}).get('abiProbePassed') is True
@@ -76,12 +93,20 @@ def controls(facts, smoke):
                 'bf26290d2f021111cf806753dcb87d165f53571b':'56b71deecec296aba42cd80ebde30215527aec9fa5c3ea183d0a056f2bb1520e',
                 '3d77567612994172f9d09b46f31bb604e16fb08d':'42caed50fae3f88186155b0c4280025a89913a83aed2a02986b545e0a8d1e7ed',
                 '05075975dc246f5f6c0757d532f22f518850e7af':'89d6e66a1c346ffcb57abfaf5fc6b251b351d6dcc778270e09ea513ab9e4eb89',
-                'accaab524822d6191bc2ddbeeb7f01e0a56c37fc':'1fdb79a47cb5e5c57b5f39f4e462541d2fb5784bf6d4fcdc0496bcbb28e6a2a0'},
+                'accaab524822d6191bc2ddbeeb7f01e0a56c37fc':'1fdb79a47cb5e5c57b5f39f4e462541d2fb5784bf6d4fcdc0496bcbb28e6a2a0',
+                '307189a1aca41873aed81df4640a8f60874fc5e2':'9db33d71c4e09e238ee96e94ce37d6037c6a4a5a4184963ae8db21847b107b27',
+                '37ab297fd1a32f6e22192ab881b24cb46b9abf82':'0d72801b3425e21df43ed248a48457844b1af4bf19aac9480104346aa996d179'},
         'expatAttributeDeduplicationVerified':facts.get('expatAttributeRegression')==dict(
             negativeControl=dict(unpatchedDuplicateAttributeGrowthObserved=True,duplicates=8192,cases=2),
             regression=dict(expatDuplicateAttributeRegression=True,duplicates=8192,cases=3,
                 allocationCeilingBytes=65536,firstDeclarationPreserved=True),
             sourceSha256=hashlib.sha256((ROOT/'src/main/native/expat-attribute-regression.c').read_bytes()).hexdigest()),
+        'expatEntropyShortReadsVerified':facts.get('expatEntropyRegression')==dict(
+            negativeControl=dict(unpatchedShortReadFailureObserved=True,bytes=16,bytesRead=3,readCalls=1),
+            regression=dict(expatEntropyShortReadRegression=True,cases=6,bytes=16,
+                shortReadsCompleted=True,interruptionsRetried=True,eofAndErrorsFailClosed=True,
+                descriptorAlwaysClosed=True),
+            sourceSha256=hashlib.sha256((ROOT/'src/main/native/expat-entropy-regression.c').read_bytes()).hexdigest()),
         'sqliteNotLinkedOrPackaged':facts['nativeLinkageMentionsSqlite'] is False
             and facts['sqliteApplicationDependencyPresent'] is False,
         'sqliteNotLoadedInWorkload':bool(smoke['resourceMeasurements']) and all(
@@ -97,6 +122,11 @@ def controls(facts, smoke):
         'nginxUbuntuSecurityBackportVerified':all(
             facts.get('packages',{}).get(name)==dict(version='1.24.0-2ubuntu7.21',source='nginx')
             for name in ('nginx','nginx-common')),
+        'nginxTlsEarlyDataUnavailable':facts.get('fullHostedBundle',{}).get('nginxHttpOnly') is True
+            and facts['fullHostedBundle'].get('nginxConfigurationMatchesSource') is True
+            and facts['fullHostedBundle'].get('nginxConfigurationRootOwned') is True
+            and facts['fullHostedBundle'].get('nginxConfigurationSha256')==hashlib.sha256(
+                (ROOT/'.github/deploy/managed-preview/nginx.conf').read_bytes().replace(b'\r\n',b'\n').rstrip(b'\n')).hexdigest(),
         'nginxRestrictedRoutingVerified':facts.get('fullHostedBundle',{}).get('nginxConfigurationMatchesSource') is True
             and facts['fullHostedBundle'].get('nginxConfigurationRootOwned') is True
             and facts['fullHostedBundle'].get('nginxRestrictedRouting') is True

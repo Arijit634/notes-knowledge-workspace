@@ -1,0 +1,22 @@
+From 307189a1aca41873aed81df4640a8f60874fc5e2 Mon Sep 17 00:00:00 2001
+From: Sebastian Pipping <sebastian@pipping.org>
+Date: Mon, 30 Nov 2026 14:04:48 +0100
+Subject: [PATCH] lib: Fix type of `success` in `writeRandomBytes_dev_urandom`
+
+---
+ expat/lib/random_dev_urandom.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/expat/lib/random_dev_urandom.c b/expat/lib/random_dev_urandom.c
+index 9353fbbdf9..3c61061c03 100644
+--- a/expat/lib/random_dev_urandom.c
++++ b/expat/lib/random_dev_urandom.c
+@@ -46,7 +46,7 @@
+ /* Extract entropy from /dev/urandom */
+ bool
+ writeRandomBytes_dev_urandom(void *target, size_t count) {
+-  int success = false; /* full count bytes written? */
++  bool success = false; /* full count bytes written? */
+   size_t bytesWrittenTotal = 0;
+ 
+   const int fd = open("/dev/urandom", O_RDONLY | O_CLOEXEC);

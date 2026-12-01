@@ -3,6 +3,12 @@ import importlib.util,pathlib,subprocess,sys,tempfile,unittest
 spec=importlib.util.spec_from_file_location('audit',pathlib.Path(__file__).with_name('runtime-symbol-audit.py'))
 audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
 class RuntimeSymbolImports(unittest.TestCase):
+    def test_pem_info_api_imports_are_distinct_from_safe_readers_and_definitions(self):
+        names=sorted(audit.PEM_INFO)
+        data='\n'.join(' 12: 0 0 FUNC GLOBAL DEFAULT UND '+name+'@OPENSSL_3.0.0' for name in names)
+        self.assertEqual(names,audit.references(data)['pemInfoReaders'])
+        self.assertEqual([],audit.references(' 12: 123 4 FUNC GLOBAL DEFAULT 12 PEM_X509_INFO_read_bio@@OPENSSL_3.0.0')['pemInfoReaders'])
+        self.assertEqual([],audit.references(' 12: 0 0 FUNC GLOBAL DEFAULT UND PEM_read_bio_X509_AUX@OPENSSL_3.0.0')['pemInfoReaders'])
     def test_versioned_regex_and_gnu_entry_points_are_detected(self):
         data=' 12: 0 0 FUNC GLOBAL DEFAULT UND regexec@GLIBC_2.2.5 (2)\n 13: 0 0 FUNC GLOBAL DEFAULT UND re_compile_pattern@GLIBC_2.2.5 (2)'
         self.assertEqual(['re_compile_pattern','regexec'],audit.references(data)['regex'])
@@ -11,10 +17,10 @@ class RuntimeSymbolImports(unittest.TestCase):
         data='\n'.join(' 12: 0 0 FUNC GLOBAL DEFAULT UND '+n+'@GLIBC_2.2.5 (2)' for n in names)
         self.assertEqual(sorted(names),audit.references(data)['wideScanf'])
     def test_definitions_are_not_mistaken_for_call_sites(self):
-        self.assertEqual(dict(regex=[],wideScanf=[],cxxFileStreams=[],glob=[],seccomp=[]),audit.references(' 12: 123 4 FUNC GLOBAL DEFAULT 12 regexec@@GLIBC_2.2.5'))
+        self.assertEqual(dict(regex=[],wideScanf=[],cxxFileStreams=[],glob=[],seccomp=[],pemInfoReaders=[]),audit.references(' 12: 123 4 FUNC GLOBAL DEFAULT 12 regexec@@GLIBC_2.2.5'))
     def test_narrow_scanf_and_java_or_pcre_regex_are_distinct(self):
         data='\n'.join(' 12: 0 0 FUNC GLOBAL DEFAULT UND '+n for n in ['scanf','__isoc99_sscanf','fscanf','pcre2_compile_8','JavaPattern'])
-        self.assertEqual(dict(regex=[],wideScanf=[],cxxFileStreams=[],glob=[],seccomp=[]),audit.references(data))
+        self.assertEqual(dict(regex=[],wideScanf=[],cxxFileStreams=[],glob=[],seccomp=[],pemInfoReaders=[]),audit.references(data))
     def test_glob_imports_are_distinct_from_definitions_and_fnmatch(self):
         names=['glob','glob64','globfree','globfree64']
         data='\n'.join(' 12: 0 0 FUNC GLOBAL DEFAULT UND '+n+'@GLIBC_2.2.5 (2)' for n in names)

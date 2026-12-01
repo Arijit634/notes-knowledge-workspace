@@ -16,7 +16,8 @@ curl --fail --location --retry 0 --max-time 90 --max-filesize 20000000 --proto '
   https://github.com/libexpat/libexpat/releases/download/R_2_10_0/expat-2.10.0.tar.xz -o expat-2.10.0.tar.xz
 printf '%s  %s\n' c624ba2998fc65df1163a49641ff3f9ab73138b11641d92c86bee0fb01b1bc7f expat-2.10.0.tar.xz | sha256sum --check --strict -
 # Pin the merged unknown-encoding overread fix and its regression, then the
-# separately reviewed maintainer-proposed attribute fix from upstream PR1537.
+# separately reviewed maintainer proposals for attribute deduplication (PR1537)
+# and complete entropy reads (PR1542).
 # No branch head is fetched during the build.
 # These exact reviewed patch bytes are retained with the source: GitHub's
 # generated .patch index abbreviations can change without changing the commit.
@@ -25,7 +26,9 @@ for pin in \
   bf26290d2f021111cf806753dcb87d165f53571b:56b71deecec296aba42cd80ebde30215527aec9fa5c3ea183d0a056f2bb1520e \
   3d77567612994172f9d09b46f31bb604e16fb08d:42caed50fae3f88186155b0c4280025a89913a83aed2a02986b545e0a8d1e7ed \
   05075975dc246f5f6c0757d532f22f518850e7af:89d6e66a1c346ffcb57abfaf5fc6b251b351d6dcc778270e09ea513ab9e4eb89 \
-  accaab524822d6191bc2ddbeeb7f01e0a56c37fc:1fdb79a47cb5e5c57b5f39f4e462541d2fb5784bf6d4fcdc0496bcbb28e6a2a0; do
+  accaab524822d6191bc2ddbeeb7f01e0a56c37fc:1fdb79a47cb5e5c57b5f39f4e462541d2fb5784bf6d4fcdc0496bcbb28e6a2a0 \
+  307189a1aca41873aed81df4640a8f60874fc5e2:9db33d71c4e09e238ee96e94ce37d6037c6a4a5a4184963ae8db21847b107b27 \
+  37ab297fd1a32f6e22192ab881b24cb46b9abf82:0d72801b3425e21df43ed248a48457844b1af4bf19aac9480104346aa996d179; do
   commit=${pin%%:*}; digest=${pin#*:}
   cp "/native/upstream/expat-$commit.patch" "expat-$commit.patch"
   printf '%s  %s\n' "$digest" "expat-$commit.patch" | sha256sum --check --strict -
@@ -59,6 +62,17 @@ gcc -std=c11 -O2 -Wall -Wextra -Werror -Iexpat-2.10.0/lib \
   -o /media-library-build/expat-attribute-regression
 LD_LIBRARY_PATH=/media-library-build/expat-2.10.0/lib/.libs \
   /media-library-build/expat-attribute-regression --negative > /media-library-build/expat-attribute-negative.json
+# Reproduce the short-read failure in the real entropy function before applying
+# the separately pinned maintainer proposal; no random device is used by the test.
+gcc -std=c11 -O2 -Wall -Wextra -Werror -Iexpat-2.10.0/lib \
+  /native/expat-entropy-regression.c -o /media-library-build/expat-entropy-regression
+/media-library-build/expat-entropy-regression --negative > /media-library-build/expat-entropy-negative.json
+for commit in 307189a1aca41873aed81df4640a8f60874fc5e2 37ab297fd1a32f6e22192ab881b24cb46b9abf82; do
+  (cd expat-2.10.0 && patch --batch --fuzz=0 -p2 < "../expat-$commit.patch")
+done
+gcc -std=c11 -O2 -Wall -Wextra -Werror -Iexpat-2.10.0/lib \
+  /native/expat-entropy-regression.c -o /media-library-build/expat-entropy-regression
+/media-library-build/expat-entropy-regression > /media-library-build/expat-entropy-regression.json
 (cd expat-2.10.0 && patch --batch --fuzz=0 -p2 < ../expat-accaab524822d6191bc2ddbeeb7f01e0a56c37fc.patch \
   && make -j2 && make check && make DESTDIR=/media-library-build/expat-stage install)
 LD_LIBRARY_PATH=/media-library-build/expat-2.10.0/lib/.libs \
@@ -79,7 +93,7 @@ package_library() {
   dpkg-deb --root-owner-group --build "$directory" "/media-library-packages/$package.deb"
 }
 package_library libfreetype6 freetype 2.15.0 /media-library-build/freetype-stage libfreetype "$freetype_dependencies" 1
-package_library libexpat1 expat 2.10.0 /media-library-build/expat-stage libexpat "$expat_dependencies" 3
+package_library libexpat1 expat 2.10.0 /media-library-build/expat-stage libexpat "$expat_dependencies" 4
 dpkg -i /media-library-packages/libexpat1.deb /media-library-packages/libfreetype6.deb
 ldconfig
 mkdir -p /native-diagnostics
@@ -123,6 +137,7 @@ gcc -std=c11 -O2 -Wall -Wextra -Werror \
   -o /native-diagnostics/media-library-versions
 mkdir -p /provenance/media-libraries
 cp /media-library-build/expat-attribute-*.json /native/expat-attribute-regression.c /provenance/media-libraries/
+cp /media-library-build/expat-entropy-*.json /native/expat-entropy-regression.c /provenance/media-libraries/
 /native-diagnostics/media-library-versions > /provenance/media-libraries/abi-probe.json
 cp freetype-2.15.0.tar.xz expat-2.10.0.tar.xz /provenance/media-libraries/
 cp expat-*.patch /provenance/media-libraries/
