@@ -4,6 +4,13 @@ on:
     paths:
       - '.github/deploy/managed-preview/**'
       - '.github/workflows/managed-preview.yml'
+      - '.github/scripts/scan-deployment.sh'
+      - '.github/scripts/scanner-database.py'
+      - '.github/scripts/native-image-facts.py'
+      - '.github/scripts/runtime-symbol-audit.py'
+      - '.github/scripts/reconcile-image-security.py'
+      - '.github/security/full-hosted-runtime-dispositions.json'
+      - '.github/security/trivy-database.json'
       - 'src/main/java/org/notesknowledge/PrivatePreviewConfiguration.java'
       - 'src/main/java/org/notesknowledge/PreviewMigrationCommand.java'
       - 'src/main/java/org/notesknowledge/identity/**'

@@ -24,9 +24,95 @@ release = load('release_guard', 'release-guard.py')
 smoke = load('deployment_smoke', 'deployment-smoke.py')
 facts = load('native_image_facts', 'native-image-facts.py')
 reconciliation = load('image_reconciliation', 'reconcile-image-security.py')
+scanner_database = load('scanner_database_contract', 'scanner-database.py')
+
+
+class ScannerDatabaseContracts(unittest.TestCase):
+    def setUp(self):
+        self.directory=tempfile.TemporaryDirectory();self.addCleanup(self.directory.cleanup)
+        self.root=pathlib.Path(self.directory.name);self.policy=self.root/'selection.json'
+        self.value=dict(schemaVersion=1,repository='ghcr.io/aquasecurity/trivy-db',
+            digest='sha256:'+'a'*64,selectedAt='2026-12-04T01:00:00Z')
+        self.write_policy();self.cache=self.root/'cache';self.cache.mkdir()
+
+    def write_policy(self):self.policy.write_text(json.dumps(self.value))
+
+    def test_only_immutable_official_database_references_are_accepted(self):
+        self.assertEqual('ghcr.io/aquasecurity/trivy-db@sha256:'+'a'*64,scanner_database.selection(self.policy)['reference'])
+        for field,value in [('repository','untrusted.example/db'),('repository','ghcr.io/aquasecurity/trivy-db/../other'),
+                            ('digest','latest'),('digest','sha256:'+'a'*63),('selectedAt','2026-12-04T01:00:00')]:
+            old=self.value[field];self.value[field]=value;self.write_policy()
+            with self.subTest(field=field,value=value),self.assertRaises(ValueError):scanner_database.selection(self.policy)
+            self.value[field]=old
+        self.value['unexpected']='not accepted';self.write_policy()
+        with self.assertRaises(ValueError):scanner_database.selection(self.policy)
+
+    def test_existing_unbound_or_wrong_database_cache_is_not_reused(self):
+        self.assertNotIn('--skip-db-update',scanner_database.cache_arguments(self.cache,self.policy))
+        (self.cache/'db').mkdir();(self.cache/'db/metadata.json').write_text('{"Version":2}')
+        with self.assertRaisesRegex(ValueError,'cache_binding_mismatch'):scanner_database.cache_arguments(self.cache,self.policy)
+        original=scanner_database.bind_cache(self.cache,self.policy)
+        self.assertIn('--skip-db-update',scanner_database.cache_arguments(self.cache,self.policy))
+        self.assertEqual(original,scanner_database.bind_cache(self.cache,self.policy))
+        self.value['digest']='sha256:'+'b'*64;self.write_policy()
+        with self.assertRaisesRegex(ValueError,'cache_binding_mismatch'):scanner_database.cache_arguments(self.cache,self.policy)
+        with self.assertRaisesRegex(ValueError,'cache_binding_mismatch'):scanner_database.bind_cache(self.cache,self.policy)
+
+    def test_missing_database_cannot_be_bound_or_reported_as_cached(self):
+        with self.assertRaisesRegex(ValueError,'metadata_missing'):scanner_database.bind_cache(self.cache,self.policy)
+        (self.cache/scanner_database.BINDING).write_text(json.dumps(scanner_database.selection(self.policy)))
+        with self.assertRaisesRegex(ValueError,'cache_incomplete'):scanner_database.cache_arguments(self.cache,self.policy)
 
 
 class ImageReconciliationContracts(unittest.TestCase):
+    def consumer_audit(self):
+        return dict(image=self.image,architecture='arm64',selectedRuntimeAndLinkageInspected=True,
+            vulnerableLibcPresent=True,inspectedElfFiles=20,copiedNativeCodeExecuted=False,
+            runtimeCredentialsUsed=False,glibcDeclaredFixed=False,inventorySha256='d'*64)
+
+    def test_unused_compression_library_assessments_require_complete_absence_proof(self):
+        for family in ('zstd','lzma'):
+            audit=self.consumer_audit();self.facts['glibcInputAudit']=audit
+            fields={family+'ImportAuditVersion':1,family+'Consumers':[],
+                'linkageMentions'+family.capitalize():False}
+            audit.update(fields)
+            control=lambda:reconciliation.controls(self.facts,self.smoke)['lib'+family+'NotReferenced']
+            self.assertTrue(control())
+            for field,value in fields.items():
+                del audit[field]
+                with self.subTest(family=family,missing=field):self.assertFalse(control())
+                audit[field]=value
+            audit[family+'Consumers']=[dict(path='/opt/video/helper')]
+            self.assertFalse(control());audit[family+'Consumers']=[]
+            audit['linkageMentions'+family.capitalize()]=True;self.assertFalse(control())
+
+    def test_expat_assessment_rejects_untrusted_configuration_and_unexpected_consumers(self):
+        audit=self.consumer_audit();self.facts['glibcInputAudit']=audit
+        audit.update(expatImportAuditVersion=1,expatConsumers=[dict(
+            path='/usr/lib/aarch64-linux-gnu/libfontconfig.so.1',expat=['XML_Parse'])])
+        config=dict(fontConfigurationRootOwnedAndNotWritable=True,fontConfigurationLargestBytes=32768,
+            fontConfigurationTotalBytes=131072,defaultLocaleInputsRestricted=True)
+        self.facts.update(config)
+        control=lambda:reconciliation.controls(self.facts,self.smoke)['expatFontConfigurationOnly']
+        self.assertTrue(control())
+        for field in ('expatImportAuditVersion','expatConsumers','inventorySha256'):
+            value=audit.pop(field);self.assertFalse(control());audit[field]=value
+        original=copy.deepcopy(audit['expatConsumers'])
+        for row in [dict(path='/opt/pdf/helper',expat=['XML_Parse']),
+                    dict(path='BOOT-INF/lib/test.jar!/native.so',expat=['XML_Parse']),
+                    dict(path='/usr/lib/aarch64-linux-gnu/libfontconfig.so.1',expat=[])]:
+            audit['expatConsumers']=original+[row];self.assertFalse(control())
+        audit['expatConsumers']=original
+        for field,value in config.items():
+            del self.facts[field]
+            if field in ('fontConfigurationRootOwnedAndNotWritable','defaultLocaleInputsRestricted'):
+                with self.assertRaises(KeyError):control()
+            else:self.assertFalse(control())
+            self.facts[field]=False if isinstance(value,bool) else 0
+            self.assertFalse(control());self.facts[field]=value
+        self.facts['fontConfigurationLargestBytes']=65537;self.assertFalse(control())
+        self.facts.update(config);self.facts['fontConfigurationTotalBytes']=1048577;self.assertFalse(control())
+
     def test_pem_info_assessment_rejects_absent_audit_and_any_imported_reader(self):
         audit=dict(image=self.image,architecture='arm64',selectedRuntimeAndLinkageInspected=True,
             vulnerableLibcPresent=True,inspectedElfFiles=20,copiedNativeCodeExecuted=False,
@@ -176,6 +262,8 @@ class ImageReconciliationContracts(unittest.TestCase):
             javaVulnerabilityCount=0,secretFindingCount=0,secretFindings=[],misconfigurations=[],
             vulnerabilityCounts=dict(HIGH=1),vulnerabilities=[self.finding],
             database=dict(UpdatedAt='2026-11-10T00:00:00Z',DownloadedAt='2026-11-10T01:00:00Z'))
+        chosen=scanner_database.selection()
+        self.scan.update(databaseReference=chosen['reference'],databasePolicySha256=chosen['policySha256'])
         self.facts=dict(deploymentImage=self.image,source='b'*40,architecture='arm64',imageUser='65533:65533',
             productionSourceFingerprint=dict(sha256='c'*64),packages={'ncurses-bin':dict(version='6.5-test')},
             setuidSetgidFilesAbsent=True,fontConfigurationRootOwnedAndNotWritable=True,defaultLocaleInputsRestricted=True,
@@ -193,6 +281,17 @@ class ImageReconciliationContracts(unittest.TestCase):
 
     def run_policy(self):
         return reconciliation.reconcile(self.scan,self.facts,self.smoke,self.policy,self.today)
+
+    def test_only_the_source_selected_database_can_qualify_an_image(self):
+        original=copy.deepcopy(self.scan)
+        for field in ('databaseReference','databasePolicySha256'):
+            for bad in (None,'wrong'):
+                self.scan=dict(copy.deepcopy(original),**{field:bad})
+                with self.subTest(field=field,bad=bad),self.assertRaisesRegex(ValueError,'scanner_database_selection_mismatch'):
+                    self.run_policy()
+        self.scan=original
+        self.scan['database']['UpdatedAt']='2026-11-07T00:00:00Z'
+        with self.assertRaisesRegex(ValueError,'fresh_vulnerability_database_required'):self.run_policy()
 
     def test_expat_duplicate_attribute_assessment_rejects_incomplete_proof(self):
         self.rule['requiredControls']=['expatAttributeDeduplicationVerified']

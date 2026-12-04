@@ -3,6 +3,14 @@ import importlib.util,pathlib,subprocess,sys,tempfile,unittest
 spec=importlib.util.spec_from_file_location('audit',pathlib.Path(__file__).with_name('runtime-symbol-audit.py'))
 audit=importlib.util.module_from_spec(spec);spec.loader.exec_module(audit)
 class RuntimeSymbolImports(unittest.TestCase):
+    def test_xml_zstd_and_lzma_consumers_are_detected_without_counting_definitions(self):
+        names=['XML_ParserCreate','XML_Parse','XML_StopParser','ZSTD_decompress','lzma_code']
+        data='\n'.join(' 12: 0 0 FUNC GLOBAL DEFAULT UND '+name+'@VERSION' for name in names)
+        result=audit.references(data)
+        self.assertEqual(['XML_Parse','XML_ParserCreate','XML_StopParser'],result['expat'])
+        self.assertEqual(['ZSTD_decompress'],result['zstd']);self.assertEqual(['lzma_code'],result['lzma'])
+        for name,field in [('XML_Parse','expat'),('ZSTD_decompress','zstd'),('lzma_code','lzma')]:
+            self.assertEqual([],audit.references(' 12: 123 4 FUNC GLOBAL DEFAULT 12 '+name+'@@VERSION')[field])
     def test_pem_info_api_imports_are_distinct_from_safe_readers_and_definitions(self):
         names=sorted(audit.PEM_INFO)
         data='\n'.join(' 12: 0 0 FUNC GLOBAL DEFAULT UND '+name+'@OPENSSL_3.0.0' for name in names)
@@ -17,10 +25,10 @@ class RuntimeSymbolImports(unittest.TestCase):
         data='\n'.join(' 12: 0 0 FUNC GLOBAL DEFAULT UND '+n+'@GLIBC_2.2.5 (2)' for n in names)
         self.assertEqual(sorted(names),audit.references(data)['wideScanf'])
     def test_definitions_are_not_mistaken_for_call_sites(self):
-        self.assertEqual(dict(regex=[],wideScanf=[],cxxFileStreams=[],glob=[],seccomp=[],pemInfoReaders=[]),audit.references(' 12: 123 4 FUNC GLOBAL DEFAULT 12 regexec@@GLIBC_2.2.5'))
+        self.assertEqual(dict(regex=[],wideScanf=[],cxxFileStreams=[],glob=[],seccomp=[],pemInfoReaders=[],expat=[],zstd=[],lzma=[]),audit.references(' 12: 123 4 FUNC GLOBAL DEFAULT 12 regexec@@GLIBC_2.2.5'))
     def test_narrow_scanf_and_java_or_pcre_regex_are_distinct(self):
         data='\n'.join(' 12: 0 0 FUNC GLOBAL DEFAULT UND '+n for n in ['scanf','__isoc99_sscanf','fscanf','pcre2_compile_8','JavaPattern'])
-        self.assertEqual(dict(regex=[],wideScanf=[],cxxFileStreams=[],glob=[],seccomp=[],pemInfoReaders=[]),audit.references(data))
+        self.assertEqual(dict(regex=[],wideScanf=[],cxxFileStreams=[],glob=[],seccomp=[],pemInfoReaders=[],expat=[],zstd=[],lzma=[]),audit.references(data))
     def test_glob_imports_are_distinct_from_definitions_and_fnmatch(self):
         names=['glob','glob64','globfree','globfree64']
         data='\n'.join(' 12: 0 0 FUNC GLOBAL DEFAULT UND '+n+'@GLIBC_2.2.5 (2)' for n in names)
@@ -42,6 +50,18 @@ class RuntimeSymbolImports(unittest.TestCase):
         self.assertEqual(sorted(names),audit.references(data)['cxxFileStreams'])
         definition=' 12: 123 4 FUNC GLOBAL DEFAULT 12 '+names[0]
         self.assertEqual([],audit.references(definition)['cxxFileStreams'])
+    @unittest.skipUnless(sys.platform=='linux','Native Linux ELF metadata qualification')
+    def test_real_elf_xml_and_compression_imports_without_execution(self):
+        # A shared fixture leaves the external APIs unresolved for metadata-only
+        # inspection. It is never loaded and needs no optional library headers.
+        source='extern void XML_Parse(void),ZSTD_decompress(void),lzma_code(void);\nvoid probe(void){XML_Parse();ZSTD_decompress();lzma_code();}\n'
+        with tempfile.TemporaryDirectory() as directory:
+            code=pathlib.Path(directory,'fixture.c');binary=pathlib.Path(directory,'fixture.so');code.write_text(source)
+            subprocess.run(['gcc','-shared','-fPIC',str(code),'-o',str(binary)],check=True,capture_output=True)
+            result=audit.references(subprocess.check_output(['readelf','--dyn-syms','--wide',str(binary)],text=True))
+            for field,name in [('expat','XML_Parse'),('zstd','ZSTD_decompress'),('lzma','lzma_code')]:
+                self.assertEqual([name],result[field])
+
     @unittest.skipUnless(sys.platform=='linux','Native Linux ELF metadata qualification')
     def test_real_cpp_file_stream_and_desynchronization_imports_without_execution(self):
         sources={

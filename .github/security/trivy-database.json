@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "repository": "ghcr.io/aquasecurity/trivy-db",
+  "digest": "sha256:a6c2b1cac5c93726f7537b8345c37bc3025afd7d42febda2e7dcf0c82a52fba1",
+  "selectedAt": "2026-12-04T04:34:22.788135+00:00"
+}

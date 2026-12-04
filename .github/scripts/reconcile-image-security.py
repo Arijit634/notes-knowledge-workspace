@@ -8,11 +8,14 @@ severity filter or an ignore-unfixed mechanism.
 import argparse
 import datetime
 import hashlib
+import importlib.util
 import json
 import pathlib
 import re
 
 ROOT=pathlib.Path(__file__).resolve().parents[2]
+_database_spec=importlib.util.spec_from_file_location('scanner_database',ROOT/'.github/scripts/scanner-database.py')
+scanner_database=importlib.util.module_from_spec(_database_spec);_database_spec.loader.exec_module(scanner_database)
 
 
 def require(value, code):
@@ -62,6 +65,19 @@ def controls(facts, smoke):
             and all(row.get('privateListenersLoopbackOnly') is True for row in smoke['resourceMeasurements']),
         'opensslPemInfoNotReferenced':audited and audit.get('pemInfoImportAuditVersion')==1
             and audit.get('pemInfoConsumers')==[],
+        'expatFontConfigurationOnly':audited and audit.get('expatImportAuditVersion')==1
+            and isinstance(audit.get('expatConsumers'),list)
+            and all(row.get('expat') and re.fullmatch(
+                r'/(?:usr/)?lib/(?:x86_64|aarch64)-linux-gnu/libfontconfig\.so(?:\.1(?:\.\d+)*)?',row.get('path',''))
+                for row in audit['expatConsumers'])
+            and facts.get('fontConfigurationRootOwnedAndNotWritable') is True
+            and 0<facts.get('fontConfigurationLargestBytes',0)<=65536
+            and 0<facts.get('fontConfigurationTotalBytes',0)<=1048576
+            and facts.get('defaultLocaleInputsRestricted') is True,
+        'libzstdNotReferenced':audited and audit.get('zstdImportAuditVersion')==1
+            and audit.get('zstdConsumers')==[] and audit.get('linkageMentionsZstd') is False,
+        'liblzmaNotReferenced':audited and audit.get('lzmaImportAuditVersion')==1
+            and audit.get('lzmaConsumers')==[] and audit.get('linkageMentionsLzma') is False,
         'libseccompNotReferenced':audited and audit.get('seccompImportAuditVersion')==1
             and audit.get('seccompConsumers')==[] and audit.get('linkageMentionsLibseccomp') is False,
         'expatNarrowOutputVerified':facts.get('mediaLibraryAbi',{}).get('abiProbePassed') is True
@@ -153,6 +169,9 @@ def reconcile(scan,facts,smoke,policy,today=None):
     require(facts['deploymentImage']==image==smoke['deploymentImage'],'evidence_image_mismatch')
     require(scan['scanExit'] in (0,1) and scan['javaPackagesAnalyzed']>=200
         and scan['osPackagesAnalyzed']>0,'scan_coverage_missing')
+    chosen=scanner_database.selection()
+    require(scan.get('databaseReference')==chosen['reference']
+        and scan.get('databasePolicySha256')==chosen['policySha256'],'scanner_database_selection_mismatch')
     updated=datetime.datetime.fromisoformat(scan['database']['UpdatedAt'].replace('Z','+00:00'))
     downloaded=datetime.datetime.fromisoformat(scan['database']['DownloadedAt'].replace('Z','+00:00'))
     require(updated.tzinfo is not None and downloaded.tzinfo is not None
@@ -212,6 +231,7 @@ def reconcile(scan,facts,smoke,policy,today=None):
         findingsRetained=len(findings),dispositions=dispositions,unreviewedFindings=unknown,
         secrets=0,misconfigurations=0,applicationVulnerabilities=0,
         productionSourceSha256=policy['productionSourceSha256'],
+        databaseReference=chosen['reference'],databasePolicySha256=chosen['policySha256'],
         releaseSecurityReconciled=not unknown,scannerFindingsSuppressed=False,
         publicLaunchApproved=False,liveProviderQualified=False)
 

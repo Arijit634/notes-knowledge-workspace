@@ -5,7 +5,7 @@
     "amd64",
     "arm64"
   ],
-  "productionSourceSha256": "65a29a110b6f93226095436e448fd608b4891948a04f5a65bf4f3a99fc300fd1",
+  "productionSourceSha256": "aca86457a9f0fdb0905ee6c4c7277d0fe682c6f512e47fb9c86411ee1216cf68",
   "findings": [
     {
       "VulnerabilityID": "CVE-2011-3374",
@@ -2853,13 +2853,13 @@
     {
       "VulnerabilityID": "CVE-2026-107496",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107496",
       "kind": "unreachable-precondition",
-      "rationale": "The OpenSSL advisory concerns CMS encryption to a caller-supplied explicit EC certificate, not ordinary TLS. The application exposes no CMS/S-MIME encryption or attacker-selected recipient-certificate operation. Media OpenSSL/TLS support is disabled and actual application workload does not load the OS OpenSSL libraries. Java TLS is not a CMS encryption API.",
+      "rationale": "The OpenSSL advisory concerns CMS encryption to a caller-supplied explicit EC certificate, not ordinary TLS. The application exposes no CMS/S-MIME encryption or attacker-selected recipient-certificate operation. Media OpenSSL/TLS support is disabled and actual application workload does not load the OS OpenSSL libraries. Java TLS is not a CMS encryption API. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -2875,22 +2875,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and every listed measured control; retain raw findings; fail on changed, missing, new or expired evidence.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "b40d5e9c280bb29a821572e3f3bda40b76b80df9dee57ae9c175c738aad089f4"
     },
     {
       "VulnerabilityID": "CVE-2026-88822",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "LOW",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88822",
       "kind": "unreachable-precondition",
-      "rationale": "These defects require the OpenSSL QUIC client/automated peer detection and CRYPTO-frame path. The service uses Java HTTP/TLS, exposes no QUIC/HTTP3 client, and accepts no arbitrary remote URL fetching. Media networking/OpenSSL support is disabled and actual service workload does not load OS OpenSSL. External managed HTTPS-edge software is a separate vendor responsibility, not asserted patched by this image review.",
+      "rationale": "These defects require the OpenSSL QUIC client/automated peer detection and CRYPTO-frame path. The service uses Java HTTP/TLS, exposes no QUIC/HTTP3 client, and accepts no arbitrary remote URL fetching. Media networking/OpenSSL support is disabled and actual service workload does not load OS OpenSSL. External managed HTTPS-edge software is a separate vendor responsibility, not asserted patched by this image review. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -2906,22 +2906,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and every listed measured control; retain raw findings; fail on changed, missing, new or expired evidence.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "e8c00d55151805bc970ecace58ea51381d21286b8ae866d159ab2d2453ad03b1"
     },
     {
       "VulnerabilityID": "CVE-2026-88823",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "LOW",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88823",
       "kind": "unreachable-precondition",
-      "rationale": "The affected primitive is OpenSSL AES-GCM-SIV with fragmented AAD or invalid IV lengths. Product envelopes use the Java AES/GCM/NoPadding contract with fixed validated nonces and authenticated context; no GCM-SIV or EVP_CipherInit API is exposed. Media OpenSSL is disabled and measured workload does not load OS libssl/libcrypto. This does not downgrade or waive a failure of product ciphertext authentication.",
+      "rationale": "The affected primitive is OpenSSL AES-GCM-SIV with fragmented AAD or invalid IV lengths. Product envelopes use the Java AES/GCM/NoPadding contract with fixed validated nonces and authenticated context; no GCM-SIV or EVP_CipherInit API is exposed. Media OpenSSL is disabled and measured workload does not load OS libssl/libcrypto. This does not downgrade or waive a failure of product ciphertext authentication. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -2937,22 +2937,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and every listed measured control; retain raw findings; fail on changed, missing, new or expired evidence.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "2136e1d388a1e08acfd692d714ebd854a02ac46b29437b3e5e90bdb6221399ce"
     },
     {
       "VulnerabilityID": "CVE-2026-95691",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95691",
       "kind": "unreachable-precondition",
-      "rationale": "These defects require the OpenSSL QUIC client/automated peer detection and CRYPTO-frame path. The service uses Java HTTP/TLS, exposes no QUIC/HTTP3 client, and accepts no arbitrary remote URL fetching. Media networking/OpenSSL support is disabled and actual service workload does not load OS OpenSSL. External managed HTTPS-edge software is a separate vendor responsibility, not asserted patched by this image review.",
+      "rationale": "These defects require the OpenSSL QUIC client/automated peer detection and CRYPTO-frame path. The service uses Java HTTP/TLS, exposes no QUIC/HTTP3 client, and accepts no arbitrary remote URL fetching. Media networking/OpenSSL support is disabled and actual service workload does not load OS OpenSSL. External managed HTTPS-edge software is a separate vendor responsibility, not asserted patched by this image review. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -2968,22 +2968,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and every listed measured control; retain raw findings; fail on changed, missing, new or expired evidence.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "8120a53438d4a4958e0f8f41a5d021ac285f4718a7d9c14057f21c8a59e2fa5e"
     },
     {
       "VulnerabilityID": "CVE-2026-95692",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95692",
       "kind": "unreachable-precondition",
-      "rationale": "The affected primitive is OpenSSL AES-GCM-SIV with fragmented AAD or invalid IV lengths. Product envelopes use the Java AES/GCM/NoPadding contract with fixed validated nonces and authenticated context; no GCM-SIV or EVP_CipherInit API is exposed. Media OpenSSL is disabled and measured workload does not load OS libssl/libcrypto. This does not downgrade or waive a failure of product ciphertext authentication.",
+      "rationale": "The affected primitive is OpenSSL AES-GCM-SIV with fragmented AAD or invalid IV lengths. Product envelopes use the Java AES/GCM/NoPadding contract with fixed validated nonces and authenticated context; no GCM-SIV or EVP_CipherInit API is exposed. Media OpenSSL is disabled and measured workload does not load OS libssl/libcrypto. This does not downgrade or waive a failure of product ciphertext authentication. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -2999,11 +2999,11 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and every listed measured control; retain raw findings; fail on changed, missing, new or expired evidence.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "0046c159d7b556cffb5adbb0ab45b1eb0cdfa2deb1465933ba52f003d6867311"
     },
     {
       "VulnerabilityID": "CVE-2026-102010",
@@ -4247,13 +4247,13 @@
     {
       "VulnerabilityID": "CVE-2026-107496",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107496",
       "kind": "unreachable-precondition",
-      "rationale": "The OpenSSL advisory concerns CMS encryption to a caller-supplied explicit EC certificate, not ordinary TLS. The application exposes no CMS/S-MIME encryption or attacker-selected recipient-certificate operation. Media OpenSSL/TLS support is disabled and actual application workload does not load the OS OpenSSL libraries. Java TLS is not a CMS encryption API.",
+      "rationale": "The OpenSSL advisory concerns CMS encryption to a caller-supplied explicit EC certificate, not ordinary TLS. The application exposes no CMS/S-MIME encryption or attacker-selected recipient-certificate operation. Media OpenSSL/TLS support is disabled and actual application workload does not load the OS OpenSSL libraries. Java TLS is not a CMS encryption API. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -4269,22 +4269,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and every listed measured control; retain raw findings; fail on changed, missing, new or expired evidence.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "b40d5e9c280bb29a821572e3f3bda40b76b80df9dee57ae9c175c738aad089f4"
     },
     {
       "VulnerabilityID": "CVE-2026-88822",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "LOW",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88822",
       "kind": "unreachable-precondition",
-      "rationale": "These defects require the OpenSSL QUIC client/automated peer detection and CRYPTO-frame path. The service uses Java HTTP/TLS, exposes no QUIC/HTTP3 client, and accepts no arbitrary remote URL fetching. Media networking/OpenSSL support is disabled and actual service workload does not load OS OpenSSL. External managed HTTPS-edge software is a separate vendor responsibility, not asserted patched by this image review.",
+      "rationale": "These defects require the OpenSSL QUIC client/automated peer detection and CRYPTO-frame path. The service uses Java HTTP/TLS, exposes no QUIC/HTTP3 client, and accepts no arbitrary remote URL fetching. Media networking/OpenSSL support is disabled and actual service workload does not load OS OpenSSL. External managed HTTPS-edge software is a separate vendor responsibility, not asserted patched by this image review. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -4300,22 +4300,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and every listed measured control; retain raw findings; fail on changed, missing, new or expired evidence.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "e8c00d55151805bc970ecace58ea51381d21286b8ae866d159ab2d2453ad03b1"
     },
     {
       "VulnerabilityID": "CVE-2026-88823",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "LOW",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-88823",
       "kind": "unreachable-precondition",
-      "rationale": "The affected primitive is OpenSSL AES-GCM-SIV with fragmented AAD or invalid IV lengths. Product envelopes use the Java AES/GCM/NoPadding contract with fixed validated nonces and authenticated context; no GCM-SIV or EVP_CipherInit API is exposed. Media OpenSSL is disabled and measured workload does not load OS libssl/libcrypto. This does not downgrade or waive a failure of product ciphertext authentication.",
+      "rationale": "The affected primitive is OpenSSL AES-GCM-SIV with fragmented AAD or invalid IV lengths. Product envelopes use the Java AES/GCM/NoPadding contract with fixed validated nonces and authenticated context; no GCM-SIV or EVP_CipherInit API is exposed. Media OpenSSL is disabled and measured workload does not load OS libssl/libcrypto. This does not downgrade or waive a failure of product ciphertext authentication. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -4331,22 +4331,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and every listed measured control; retain raw findings; fail on changed, missing, new or expired evidence.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "2136e1d388a1e08acfd692d714ebd854a02ac46b29437b3e5e90bdb6221399ce"
     },
     {
       "VulnerabilityID": "CVE-2026-95691",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95691",
       "kind": "unreachable-precondition",
-      "rationale": "These defects require the OpenSSL QUIC client/automated peer detection and CRYPTO-frame path. The service uses Java HTTP/TLS, exposes no QUIC/HTTP3 client, and accepts no arbitrary remote URL fetching. Media networking/OpenSSL support is disabled and actual service workload does not load OS OpenSSL. External managed HTTPS-edge software is a separate vendor responsibility, not asserted patched by this image review.",
+      "rationale": "These defects require the OpenSSL QUIC client/automated peer detection and CRYPTO-frame path. The service uses Java HTTP/TLS, exposes no QUIC/HTTP3 client, and accepts no arbitrary remote URL fetching. Media networking/OpenSSL support is disabled and actual service workload does not load OS OpenSSL. External managed HTTPS-edge software is a separate vendor responsibility, not asserted patched by this image review. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -4362,22 +4362,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and every listed measured control; retain raw findings; fail on changed, missing, new or expired evidence.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "8120a53438d4a4958e0f8f41a5d021ac285f4718a7d9c14057f21c8a59e2fa5e"
     },
     {
       "VulnerabilityID": "CVE-2026-95692",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95692",
       "kind": "unreachable-precondition",
-      "rationale": "The affected primitive is OpenSSL AES-GCM-SIV with fragmented AAD or invalid IV lengths. Product envelopes use the Java AES/GCM/NoPadding contract with fixed validated nonces and authenticated context; no GCM-SIV or EVP_CipherInit API is exposed. Media OpenSSL is disabled and measured workload does not load OS libssl/libcrypto. This does not downgrade or waive a failure of product ciphertext authentication.",
+      "rationale": "The affected primitive is OpenSSL AES-GCM-SIV with fragmented AAD or invalid IV lengths. Product envelopes use the Java AES/GCM/NoPadding contract with fixed validated nonces and authenticated context; no GCM-SIV or EVP_CipherInit API is exposed. Media OpenSSL is disabled and measured workload does not load OS libssl/libcrypto. This does not downgrade or waive a failure of product ciphertext authentication. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -4393,11 +4393,11 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and every listed measured control; retain raw findings; fail on changed, missing, new or expired evidence.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "0046c159d7b556cffb5adbb0ab45b1eb0cdfa2deb1465933ba52f003d6867311"
     },
     {
       "VulnerabilityID": "CVE-2026-9538",
@@ -5103,13 +5103,13 @@
     {
       "VulnerabilityID": "CVE-2026-107493",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "LOW",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107493",
       "kind": "unreachable-precondition",
-      "rationale": "The PEM reader use-after-free requires an application to supply an existing non-NULL X509_INFO stack and reuse it after a failed read. No product path calls this OpenSSL API or exposes a caller-selected native certificate stack. OpenSSL own CA-loading callers pass NULL. The native media build disables OpenSSL and its linkage does not include libssl/libcrypto; neither library is loaded in the observed Java workload. Java TLS and product key handling are not reassigned to the affected API.",
+      "rationale": "The PEM reader use-after-free requires an application to supply an existing non-NULL X509_INFO stack and reuse it after a failed read. No product path calls this OpenSSL API or exposes a caller-selected native certificate stack. OpenSSL own CA-loading callers pass NULL. The native media build disables OpenSSL and its linkage does not include libssl/libcrypto; neither library is loaded in the observed Java workload. Java TLS and product key handling are not reassigned to the affected API. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5126,22 +5126,22 @@
         "https://github.com/CVEProject/cvelistV5/blob/8bc83bbc5b1e38ccd398d25762649341dbebf8f1/cves/2026/107xxx/CVE-2026-107493.json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and both measured OpenSSL absence controls; retain raw scanner findings; fail on missing controls, any changed or new finding, and expiry.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "a9946867d996586cf372c0f41062e3adaa6bf73b414221622998000456e00abb"
     },
     {
       "VulnerabilityID": "CVE-2026-124709",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "HIGH",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
       "kind": "unreachable-precondition",
-      "rationale": "The retained-stream memory growth requires an OpenSSL QUIC server processing rejected peer streams. This image exposes no OpenSSL QUIC server or caller-selected native network protocol. The native media build disables OpenSSL and its linkage does not include libssl/libcrypto; neither library is loaded in the observed Java workload. The Servlet/JDK TLS boundary is unchanged, and this review does not claim a fix to OpenSSL itself.",
+      "rationale": "The retained-stream memory growth requires an OpenSSL QUIC server processing rejected peer streams. This image exposes no OpenSSL QUIC server or caller-selected native network protocol. The native media build disables OpenSSL and its linkage does not include libssl/libcrypto; neither library is loaded in the observed Java workload. The Servlet/JDK TLS boundary is unchanged, and this review does not claim a fix to OpenSSL itself. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5157,22 +5157,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and both measured OpenSSL absence controls; retain raw scanner findings; fail on missing controls, any changed or new finding, and expiry.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "18c8a4a90ab6b970c9a6939313647a64760087f0b94e12d308d9271b200769ae"
     },
     {
       "VulnerabilityID": "CVE-2026-35190",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-35190",
       "kind": "unreachable-precondition",
-      "rationale": "The TLS 1.3 key-share read requires an OpenSSL server explicitly setting SSL_CERT_FLAG_SUITEB_128_LOS through SSL_CTX_set_cert_flags. No product path invokes that native API or exposes this server configuration. The native media build disables OpenSSL and its linkage does not include libssl/libcrypto; neither library is loaded in the observed Java workload. Default TLS configuration is not claimed as a substitute for the measured absence of this native execution path.",
+      "rationale": "The TLS 1.3 key-share read requires an OpenSSL server explicitly setting SSL_CERT_FLAG_SUITEB_128_LOS through SSL_CTX_set_cert_flags. No product path invokes that native API or exposes this server configuration. The native media build disables OpenSSL and its linkage does not include libssl/libcrypto; neither library is loaded in the observed Java workload. Default TLS configuration is not claimed as a substitute for the measured absence of this native execution path. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5188,22 +5188,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and both measured OpenSSL absence controls; retain raw scanner findings; fail on missing controls, any changed or new finding, and expiry.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "c18322c8668f63a0000545337ca71a4c895179d139a0fb916c0215b93a67ed8f"
     },
     {
       "VulnerabilityID": "CVE-2026-107493",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "LOW",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107493",
       "kind": "unreachable-precondition",
-      "rationale": "The PEM reader use-after-free requires an application to supply an existing non-NULL X509_INFO stack and reuse it after a failed read. No product path calls this OpenSSL API or exposes a caller-selected native certificate stack. OpenSSL own CA-loading callers pass NULL. The native media build disables OpenSSL and its linkage does not include libssl/libcrypto; neither library is loaded in the observed Java workload. Java TLS and product key handling are not reassigned to the affected API.",
+      "rationale": "The PEM reader use-after-free requires an application to supply an existing non-NULL X509_INFO stack and reuse it after a failed read. No product path calls this OpenSSL API or exposes a caller-selected native certificate stack. OpenSSL own CA-loading callers pass NULL. The native media build disables OpenSSL and its linkage does not include libssl/libcrypto; neither library is loaded in the observed Java workload. Java TLS and product key handling are not reassigned to the affected API. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5220,22 +5220,22 @@
         "https://github.com/CVEProject/cvelistV5/blob/8bc83bbc5b1e38ccd398d25762649341dbebf8f1/cves/2026/107xxx/CVE-2026-107493.json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and both measured OpenSSL absence controls; retain raw scanner findings; fail on missing controls, any changed or new finding, and expiry.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "a9946867d996586cf372c0f41062e3adaa6bf73b414221622998000456e00abb"
     },
     {
       "VulnerabilityID": "CVE-2026-124709",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "HIGH",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124709",
       "kind": "unreachable-precondition",
-      "rationale": "The retained-stream memory growth requires an OpenSSL QUIC server processing rejected peer streams. This image exposes no OpenSSL QUIC server or caller-selected native network protocol. The native media build disables OpenSSL and its linkage does not include libssl/libcrypto; neither library is loaded in the observed Java workload. The Servlet/JDK TLS boundary is unchanged, and this review does not claim a fix to OpenSSL itself.",
+      "rationale": "The retained-stream memory growth requires an OpenSSL QUIC server processing rejected peer streams. This image exposes no OpenSSL QUIC server or caller-selected native network protocol. The native media build disables OpenSSL and its linkage does not include libssl/libcrypto; neither library is loaded in the observed Java workload. The Servlet/JDK TLS boundary is unchanged, and this review does not claim a fix to OpenSSL itself. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5251,22 +5251,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and both measured OpenSSL absence controls; retain raw scanner findings; fail on missing controls, any changed or new finding, and expiry.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "18c8a4a90ab6b970c9a6939313647a64760087f0b94e12d308d9271b200769ae"
     },
     {
       "VulnerabilityID": "CVE-2026-35190",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-35190",
       "kind": "unreachable-precondition",
-      "rationale": "The TLS 1.3 key-share read requires an OpenSSL server explicitly setting SSL_CERT_FLAG_SUITEB_128_LOS through SSL_CTX_set_cert_flags. No product path invokes that native API or exposes this server configuration. The native media build disables OpenSSL and its linkage does not include libssl/libcrypto; neither library is loaded in the observed Java workload. Default TLS configuration is not claimed as a substitute for the measured absence of this native execution path.",
+      "rationale": "The TLS 1.3 key-share read requires an OpenSSL server explicitly setting SSL_CERT_FLAG_SUITEB_128_LOS through SSL_CTX_set_cert_flags. No product path invokes that native API or exposes this server configuration. The native media build disables OpenSSL and its linkage does not include libssl/libcrypto; neither library is loaded in the observed Java workload. Default TLS configuration is not claimed as a substitute for the measured absence of this native execution path. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5282,11 +5282,11 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and both measured OpenSSL absence controls; retain raw scanner findings; fail on missing controls, any changed or new finding, and expiry.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "c18322c8668f63a0000545337ca71a4c895179d139a0fb916c0215b93a67ed8f"
     },
     {
       "VulnerabilityID": "CVE-2026-121757",
@@ -5489,13 +5489,13 @@
     {
       "VulnerabilityID": "CVE-2026-95690",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95690",
       "kind": "unreachable-precondition",
-      "rationale": "The DTLS handshake-fragment allocation issue requires an application receiving DTLS through OpenSSL. Product TLS uses Java and exposes no OpenSSL DTLS listener. The native media build disables OpenSSL/TLS, measured media linkage excludes libssl/libcrypto, and neither is loaded in the observed Java workload. The installed package remains inventoried and is not declared fixed.",
+      "rationale": "The DTLS handshake-fragment allocation issue requires an application receiving DTLS through OpenSSL. Product TLS uses Java and exposes no OpenSSL DTLS listener. The native media build disables OpenSSL/TLS, measured media linkage excludes libssl/libcrypto, and neither is loaded in the observed Java workload. The installed package remains inventoried and is not declared fixed. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5510,9 +5510,9 @@
         "https://github.com/CVEProject/cvelistV5/blob/b053cb926d86d1e346459e6767bd4c1a91d3d24e/cves/2026/95xxx/CVE-2026-95690.json",
         "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca",
+      "vendorEvidenceSha256": "27ef5a85ab05458a6b494973075cc835f29e38e5543e4b030944776287b34817",
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Exact source/package/image binding, unchanged raw scanner classification and all named measured input/linkage controls are mandatory. Missing controls, changed findings and expired review fail closed.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed."
@@ -5520,13 +5520,13 @@
     {
       "VulnerabilityID": "CVE-2026-95690",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-95690",
       "kind": "unreachable-precondition",
-      "rationale": "The DTLS handshake-fragment allocation issue requires an application receiving DTLS through OpenSSL. Product TLS uses Java and exposes no OpenSSL DTLS listener. The native media build disables OpenSSL/TLS, measured media linkage excludes libssl/libcrypto, and neither is loaded in the observed Java workload. The installed package remains inventoried and is not declared fixed.",
+      "rationale": "The DTLS handshake-fragment allocation issue requires an application receiving DTLS through OpenSSL. Product TLS uses Java and exposes no OpenSSL DTLS listener. The native media build disables OpenSSL/TLS, measured media linkage excludes libssl/libcrypto, and neither is loaded in the observed Java workload. The installed package remains inventoried and is not declared fixed. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5541,9 +5541,9 @@
         "https://github.com/CVEProject/cvelistV5/blob/b053cb926d86d1e346459e6767bd4c1a91d3d24e/cves/2026/95xxx/CVE-2026-95690.json",
         "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca",
+      "vendorEvidenceSha256": "27ef5a85ab05458a6b494973075cc835f29e38e5543e4b030944776287b34817",
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Exact source/package/image binding, unchanged raw scanner classification and all named measured input/linkage controls are mandatory. Missing controls, changed findings and expired review fail closed.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed."
@@ -5551,13 +5551,13 @@
     {
       "VulnerabilityID": "CVE-2026-84786",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84786",
       "kind": "unreachable-precondition",
-      "rationale": "The DANE TLS client NULL dereference requires an OpenSSL client with DANE/TLSA validation enabled. Product outbound TLS uses Java rather than this native DANE path. OpenSSL/TLS is disabled in the media build, measured media linkage excludes libssl/libcrypto, and neither is loaded in the observed Java workload. Installed vulnerable packages and the raw scanner finding remain visible; no vendor fix is claimed.",
+      "rationale": "The DANE TLS client NULL dereference requires an OpenSSL client with DANE/TLSA validation enabled. Product outbound TLS uses Java rather than this native DANE path. OpenSSL/TLS is disabled in the media build, measured media linkage excludes libssl/libcrypto, and neither is loaded in the observed Java workload. Installed vulnerable packages and the raw scanner finding remain visible; no vendor fix is claimed. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5571,9 +5571,9 @@
         "https://github.com/CVEProject/cvelistV5/blob/9cbdca2b505944a99de1f2a5acddd755cefc4713/cves/2026/84xxx/CVE-2026-84786.json",
         "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca",
+      "vendorEvidenceSha256": "15b343dccc4955ad4fb56b36b6fd6113325eb329502528bddda995c36602b835",
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Exact source/package/image binding and every named measured control are mandatory. Preserve raw findings/severities; changed or unreviewed findings, missing controls and expired reviews block promotion.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed."
@@ -5581,13 +5581,13 @@
     {
       "VulnerabilityID": "CVE-2026-84786",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84786",
       "kind": "unreachable-precondition",
-      "rationale": "The DANE TLS client NULL dereference requires an OpenSSL client with DANE/TLSA validation enabled. Product outbound TLS uses Java rather than this native DANE path. OpenSSL/TLS is disabled in the media build, measured media linkage excludes libssl/libcrypto, and neither is loaded in the observed Java workload. Installed vulnerable packages and the raw scanner finding remain visible; no vendor fix is claimed.",
+      "rationale": "The DANE TLS client NULL dereference requires an OpenSSL client with DANE/TLSA validation enabled. Product outbound TLS uses Java rather than this native DANE path. OpenSSL/TLS is disabled in the media build, measured media linkage excludes libssl/libcrypto, and neither is loaded in the observed Java workload. Installed vulnerable packages and the raw scanner finding remain visible; no vendor fix is claimed. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5601,9 +5601,9 @@
         "https://github.com/CVEProject/cvelistV5/blob/9cbdca2b505944a99de1f2a5acddd755cefc4713/cves/2026/84xxx/CVE-2026-84786.json",
         "https://security-tracker.debian.org/tracker/data/json"
       ],
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca",
+      "vendorEvidenceSha256": "15b343dccc4955ad4fb56b36b6fd6113325eb329502528bddda995c36602b835",
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Exact source/package/image binding and every named measured control are mandatory. Preserve raw findings/severities; changed or unreviewed findings, missing controls and expired reviews block promotion.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed."
@@ -5872,13 +5872,13 @@
     {
       "VulnerabilityID": "CVE-2026-107494",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "HIGH",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
       "kind": "unreachable-precondition",
-      "rationale": "The incomplete QUIC connection-ID retirement fix requires a native OpenSSL QUIC peer. Native media disables OpenSSL/TLS/network support, the selected media linkage has no libssl/libcrypto and neither is loaded in the measured Java workload. This server exposes Servlet/JDK TLS, not OpenSSL QUIC. Require those exact artifact/workload controls; the raw HIGH finding and vulnerable OS package remain visible.",
+      "rationale": "The incomplete QUIC connection-ID retirement fix requires a native OpenSSL QUIC peer. Native media disables OpenSSL/TLS/network support, the selected media linkage has no libssl/libcrypto and neither is loaded in the measured Java workload. This server exposes Servlet/JDK TLS, not OpenSSL QUIC. Require those exact artifact/workload controls; the raw HIGH finding and vulnerable OS package remain visible. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5893,22 +5893,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and both measured OpenSSL absence controls; retain raw scanner findings; fail on missing controls, any changed or new finding, and expiry.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "144f7c9430040318161f08f5ecc67c18ece0640e142fcfce7b1fd2f11da9d2ac"
     },
     {
       "VulnerabilityID": "CVE-2026-121482",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121482",
       "kind": "unreachable-precondition",
-      "rationale": "The quadratic CPU path requires OpenSSL CMS/PKCS7 SignedData verification with CRL checking. No such OpenSSL API is exposed by this application. Native media disables OpenSSL and its selected linkage omits libssl/libcrypto; neither library is loaded in the observed Java workload. JDK cryptography/TLS is distinct. Require both artifact and workload measurements without claiming the retained OS package is fixed.",
+      "rationale": "The quadratic CPU path requires OpenSSL CMS/PKCS7 SignedData verification with CRL checking. No such OpenSSL API is exposed by this application. Native media disables OpenSSL and its selected linkage omits libssl/libcrypto; neither library is loaded in the observed Java workload. JDK cryptography/TLS is distinct. Require both artifact and workload measurements without claiming the retained OS package is fixed. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5923,22 +5923,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and both measured OpenSSL absence controls; retain raw scanner findings; fail on missing controls, any changed or new finding, and expiry.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "8f308a9eafcb0b4e3b84b7ae8294cf0276b406d8b04b83a350cefc30a54b3546"
     },
     {
       "VulnerabilityID": "CVE-2026-121481",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "LOW",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121481",
       "kind": "unreachable-precondition",
-      "rationale": "EVP_EncodeBlock output-size overflow requires an application-supplied near-INT_MAX input length. No such OpenSSL API is exposed by this application. Native media disables OpenSSL and its selected linkage omits libssl/libcrypto; neither library is loaded in the observed Java workload. JDK cryptography/TLS is distinct. Require both artifact and workload measurements without claiming the retained OS package is fixed.",
+      "rationale": "EVP_EncodeBlock output-size overflow requires an application-supplied near-INT_MAX input length. No such OpenSSL API is exposed by this application. Native media disables OpenSSL and its selected linkage omits libssl/libcrypto; neither library is loaded in the observed Java workload. JDK cryptography/TLS is distinct. Require both artifact and workload measurements without claiming the retained OS package is fixed. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5953,22 +5953,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and both measured OpenSSL absence controls; retain raw scanner findings; fail on missing controls, any changed or new finding, and expiry.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "899ea889f7cdd25cd0da419b0ecce916cbe2676d5b1756bd70113c031b75caaa"
     },
     {
       "VulnerabilityID": "CVE-2026-107494",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "HIGH",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107494",
       "kind": "unreachable-precondition",
-      "rationale": "The incomplete QUIC connection-ID retirement fix requires a native OpenSSL QUIC peer. Native media disables OpenSSL/TLS/network support, the selected media linkage has no libssl/libcrypto and neither is loaded in the measured Java workload. This server exposes Servlet/JDK TLS, not OpenSSL QUIC. Require those exact artifact/workload controls; the raw HIGH finding and vulnerable OS package remain visible.",
+      "rationale": "The incomplete QUIC connection-ID retirement fix requires a native OpenSSL QUIC peer. Native media disables OpenSSL/TLS/network support, the selected media linkage has no libssl/libcrypto and neither is loaded in the measured Java workload. This server exposes Servlet/JDK TLS, not OpenSSL QUIC. Require those exact artifact/workload controls; the raw HIGH finding and vulnerable OS package remain visible. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -5983,22 +5983,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and both measured OpenSSL absence controls; retain raw scanner findings; fail on missing controls, any changed or new finding, and expiry.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "144f7c9430040318161f08f5ecc67c18ece0640e142fcfce7b1fd2f11da9d2ac"
     },
     {
       "VulnerabilityID": "CVE-2026-121482",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "MEDIUM",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121482",
       "kind": "unreachable-precondition",
-      "rationale": "The quadratic CPU path requires OpenSSL CMS/PKCS7 SignedData verification with CRL checking. No such OpenSSL API is exposed by this application. Native media disables OpenSSL and its selected linkage omits libssl/libcrypto; neither library is loaded in the observed Java workload. JDK cryptography/TLS is distinct. Require both artifact and workload measurements without claiming the retained OS package is fixed.",
+      "rationale": "The quadratic CPU path requires OpenSSL CMS/PKCS7 SignedData verification with CRL checking. No such OpenSSL API is exposed by this application. Native media disables OpenSSL and its selected linkage omits libssl/libcrypto; neither library is loaded in the observed Java workload. JDK cryptography/TLS is distinct. Require both artifact and workload measurements without claiming the retained OS package is fixed. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -6013,22 +6013,22 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and both measured OpenSSL absence controls; retain raw scanner findings; fail on missing controls, any changed or new finding, and expiry.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "8f308a9eafcb0b4e3b84b7ae8294cf0276b406d8b04b83a350cefc30a54b3546"
     },
     {
       "VulnerabilityID": "CVE-2026-121481",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "LOW",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-121481",
       "kind": "unreachable-precondition",
-      "rationale": "EVP_EncodeBlock output-size overflow requires an application-supplied near-INT_MAX input length. No such OpenSSL API is exposed by this application. Native media disables OpenSSL and its selected linkage omits libssl/libcrypto; neither library is loaded in the observed Java workload. JDK cryptography/TLS is distinct. Require both artifact and workload measurements without claiming the retained OS package is fixed.",
+      "rationale": "EVP_EncodeBlock output-size overflow requires an application-supplied near-INT_MAX input length. No such OpenSSL API is exposed by this application. Native media disables OpenSSL and its selected linkage omits libssl/libcrypto; neither library is loaded in the observed Java workload. JDK cryptography/TLS is distinct. Require both artifact and workload measurements without claiming the retained OS package is fixed. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -6043,11 +6043,11 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact production-source/package/image binding and both measured OpenSSL absence controls; retain raw scanner findings; fail on missing controls, any changed or new finding, and expiry.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "899ea889f7cdd25cd0da419b0ecce916cbe2676d5b1756bd70113c031b75caaa"
     },
     {
       "VulnerabilityID": "CVE-2026-124317",
@@ -6147,13 +6147,13 @@
     {
       "VulnerabilityID": "CVE-2026-84785",
       "PkgName": "libssl3t64",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "LOW",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84785",
       "kind": "unreachable-precondition",
-      "rationale": "The OpenSSL advisory requires accepting incoming peer-initiated QUIC streams and buffering out-of-order fragments. The media build disables OpenSSL/TLS, exact linkage excludes libssl/libcrypto and neither is loaded in the observed Java workload. Application TLS uses Java. Retain the installed vulnerable package and LOW scanner severity; no vendor fix is claimed.",
+      "rationale": "The OpenSSL advisory requires accepting incoming peer-initiated QUIC streams and buffering out-of-order fragments. The media build disables OpenSSL/TLS, exact linkage excludes libssl/libcrypto and neither is loaded in the observed Java workload. Application TLS uses Java. Retain the installed vulnerable package and LOW scanner severity; no vendor fix is claimed. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -6164,11 +6164,12 @@
       ],
       "references": [
         "https://openssl-library.org/news/secadv/20261124.txt",
-        "https://security-tracker.debian.org/tracker/data/json"
+        "https://security-tracker.debian.org/tracker/data/json",
+        "https://security-tracker.debian.org/tracker/CVE-2026-84785"
       ],
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca",
+      "vendorEvidenceSha256": "64adab54f25546c0bcf981a22e2a0a06701a0d256ac4b74dd1b69bd3f93bdf4e",
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact source/package/image binding and every named measured control; preserve raw findings and severities. Missing, changed, new or expired evidence blocks release.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed."
@@ -6176,13 +6177,13 @@
     {
       "VulnerabilityID": "CVE-2026-84785",
       "PkgName": "openssl-provider-legacy",
-      "InstalledVersion": "3.5.9-1~deb13u1",
+      "InstalledVersion": "3.5.10-1~deb13u1",
       "FixedVersion": null,
       "Severity": "LOW",
       "Status": "fix_deferred",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-84785",
       "kind": "unreachable-precondition",
-      "rationale": "The OpenSSL advisory requires accepting incoming peer-initiated QUIC streams and buffering out-of-order fragments. The media build disables OpenSSL/TLS, exact linkage excludes libssl/libcrypto and neither is loaded in the observed Java workload. Application TLS uses Java. Retain the installed vulnerable package and LOW scanner severity; no vendor fix is claimed.",
+      "rationale": "The OpenSSL advisory requires accepting incoming peer-initiated QUIC streams and buffering out-of-order fragments. The media build disables OpenSSL/TLS, exact linkage excludes libssl/libcrypto and neither is loaded in the observed Java workload. Application TLS uses Java. Retain the installed vulnerable package and LOW scanner severity; no vendor fix is claimed. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -6193,11 +6194,12 @@
       ],
       "references": [
         "https://openssl-library.org/news/secadv/20261124.txt",
-        "https://security-tracker.debian.org/tracker/data/json"
+        "https://security-tracker.debian.org/tracker/data/json",
+        "https://security-tracker.debian.org/tracker/CVE-2026-84785"
       ],
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca",
+      "vendorEvidenceSha256": "64adab54f25546c0bcf981a22e2a0a06701a0d256ac4b74dd1b69bd3f93bdf4e",
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require exact source/package/image binding and every named measured control; preserve raw findings and severities. Missing, changed, new or expired evidence blocks release.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed."
@@ -6441,11 +6443,11 @@
       "PkgName": "libexpat1",
       "InstalledVersion": "2.10.0-0nkw4",
       "FixedVersion": null,
-      "Severity": "MEDIUM",
+      "Severity": "HIGH",
       "Status": "affected",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-137992",
       "kind": "upstream-fixed",
-      "rationale": "Backport the exact maintainer-proposed upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc onto Expat2.10.0. The upstream PR1537 is open, not a released fix. The build first reproduces duplicate non-ID declaration growth without this patch, then requires bounded allocations and first-declaration semantics with it, plus the full upstream suite. Package revision0nkw4 identifies this additional patch.",
+      "rationale": "Backport the exact merged upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc onto Expat2.10.0. PR1537 merged on 2026-11-30; the pinned2.10 release does not contain this fix. The build reproduces duplicate non-ID declaration growth without the patch, then requires bounded allocations and first-declaration semantics with it, plus the full upstream suite. Revision0nkw4 identifies the actual backport; retain the scanner HIGH severity.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -6461,11 +6463,11 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require the exact source/package/image, all named measured controls and regression provenance. Preserve the original scanner findings and severities; missing, changed or expired evidence blocks release.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "e4a1e16994b59fe242665defe509126af3a1d9266f781e0890e07745f9a9701d"
     },
     {
       "VulnerabilityID": "CVE-2026-137898",
@@ -6617,6 +6619,212 @@
       "reviewedOn": "2026-12-01",
       "expiresOn": "2026-12-07",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-141595",
+      "PkgName": "libexpat1",
+      "InstalledVersion": "2.10.0-0nkw4",
+      "Severity": "UNKNOWN",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-141595",
+      "kind": "unreachable-precondition",
+      "rationale": "The issue requires attacker-controlled XML and internal DTD/default-attribute or CDATA/parser-suspension behavior. Product uploads do not include XML/SVG. Require every selected runtime and embedded JNI Expat consumer to be Fontconfig only, reading bounded root-owned configuration under the fixed locale; reject any other XML consumer. XML command-line readers remain absent. This is an input-reachability assessment, not a library fix.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "expatFontConfigurationOnly",
+        "xmlwfAbsent",
+        "xmlwfLocalAbsent",
+        "xmlwfInventoryAbsent"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://github.com/CVEProject/cvelistV5/blob/e700029c570a261697e8ad9c9393d6a1b62e9f86/cves/2026/141xxx/CVE-2026-141595.json",
+        "https://security-tracker.debian.org/tracker/CVE-2026-141595"
+      ],
+      "vendorEvidenceSha256": "e212cd61d7ab25401a1234a0b591864ad076a0ba634849db80e88ae55877d641"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-141596",
+      "PkgName": "libexpat1",
+      "InstalledVersion": "2.10.0-0nkw4",
+      "Severity": "UNKNOWN",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-141596",
+      "kind": "unreachable-precondition",
+      "rationale": "The issue requires attacker-controlled XML and internal DTD/default-attribute or CDATA/parser-suspension behavior. Product uploads do not include XML/SVG. Require every selected runtime and embedded JNI Expat consumer to be Fontconfig only, reading bounded root-owned configuration under the fixed locale; reject any other XML consumer. XML command-line readers remain absent. This is an input-reachability assessment, not a library fix.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "expatFontConfigurationOnly",
+        "xmlwfAbsent",
+        "xmlwfLocalAbsent",
+        "xmlwfInventoryAbsent"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://github.com/CVEProject/cvelistV5/blob/e700029c570a261697e8ad9c9393d6a1b62e9f86/cves/2026/141xxx/CVE-2026-141596.json",
+        "https://security-tracker.debian.org/tracker/CVE-2026-141596"
+      ],
+      "vendorEvidenceSha256": "1e419d8384f3b05540ce58a24697cfa0483a4cc946c6ab7c11125dc7d14c041e"
+    },
+    {
+      "VulnerabilityID": "TEMP-0000000-071C74",
+      "PkgName": "liblzma5",
+      "InstalledVersion": "5.8.1-1+deb13u2",
+      "Severity": "UNKNOWN",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0000000-071C74",
+      "kind": "unreachable-precondition",
+      "rationale": "The upstream issue concerns liblzma threaded encoder reinitialization, x86 filter or LZMA2 encoder state. The application exposes no XZ/LZMA operation. Require no lzma API imports across the selected ELF/JNI inventory and no liblzma in the runtime linkage closure. The installed library remains affected with UNKNOWN scanner severity; any consumer or missing audit blocks the assessment.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "liblzmaNotReferenced"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-071C74",
+        "https://github.com/tukaani-project/xz/security/advisories/GHSA-vhhh-g38j-pr8q"
+      ],
+      "vendorEvidenceSha256": "faf916d331028f361610f1f88bbdcf18fe0c6353faf2b6eb11b0dc2342834d55"
+    },
+    {
+      "VulnerabilityID": "TEMP-0000000-6EAC3E",
+      "PkgName": "liblzma5",
+      "InstalledVersion": "5.8.1-1+deb13u2",
+      "Severity": "UNKNOWN",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0000000-6EAC3E",
+      "kind": "unreachable-precondition",
+      "rationale": "The upstream issue concerns liblzma threaded encoder reinitialization, x86 filter or LZMA2 encoder state. The application exposes no XZ/LZMA operation. Require no lzma API imports across the selected ELF/JNI inventory and no liblzma in the runtime linkage closure. The installed library remains affected with UNKNOWN scanner severity; any consumer or missing audit blocks the assessment.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "liblzmaNotReferenced"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-6EAC3E",
+        "https://github.com/tukaani-project/xz/security/advisories/GHSA-6237-3fq8-r2hg"
+      ],
+      "vendorEvidenceSha256": "5bf1796c916ca144c5b594451349f503fd3dd3f1b2d02c2d2e9b7127c3f6bd44"
+    },
+    {
+      "VulnerabilityID": "TEMP-0000000-BA0480",
+      "PkgName": "liblzma5",
+      "InstalledVersion": "5.8.1-1+deb13u2",
+      "Severity": "UNKNOWN",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0000000-BA0480",
+      "kind": "unreachable-precondition",
+      "rationale": "The upstream issue concerns liblzma threaded encoder reinitialization, x86 filter or LZMA2 encoder state. The application exposes no XZ/LZMA operation. Require no lzma API imports across the selected ELF/JNI inventory and no liblzma in the runtime linkage closure. The installed library remains affected with UNKNOWN scanner severity; any consumer or missing audit blocks the assessment.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "liblzmaNotReferenced"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-BA0480",
+        "https://github.com/tukaani-project/xz/security/advisories/GHSA-jvh7-x64f-69mg"
+      ],
+      "vendorEvidenceSha256": "7e50bd8972da2078032660524b973fbcd214975642ed5ff9a60c735eac68fb99"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-120666",
+      "PkgName": "libssl3t64",
+      "InstalledVersion": "3.5.10-1~deb13u1",
+      "Severity": "LOW",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-120666",
+      "kind": "unreachable-precondition",
+      "rationale": "The flaw requires OpenSSL AES-SIV EVP calls that submit additional authenticated data after plaintext. Application cryptography uses JDK providers, not this OpenSSL EVP interface. Require media to be built without OpenSSL, no OpenSSL media linkage and observed absence from the qualified Java workload. Retain affected OS packages and the original LOW finding; no package fix is claimed. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "opensslNotLinkedInMedia",
+        "opensslNotLoadedInWorkload"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://openssl-library.org/news/secadv/20261201.txt",
+        "https://github.com/CVEProject/cvelistV5/blob/e700029c570a261697e8ad9c9393d6a1b62e9f86/cves/2026/120xxx/CVE-2026-120666.json",
+        "https://security-tracker.debian.org/tracker/CVE-2026-120666"
+      ],
+      "vendorEvidenceSha256": "c04be8561753681575ec780b41e3cec7074b9ab18cd69418546d4eddc127d93b"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-120666",
+      "PkgName": "openssl-provider-legacy",
+      "InstalledVersion": "3.5.10-1~deb13u1",
+      "Severity": "LOW",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-120666",
+      "kind": "unreachable-precondition",
+      "rationale": "The flaw requires OpenSSL AES-SIV EVP calls that submit additional authenticated data after plaintext. Application cryptography uses JDK providers, not this OpenSSL EVP interface. Require media to be built without OpenSSL, no OpenSSL media linkage and observed absence from the qualified Java workload. Retain affected OS packages and the original LOW finding; no package fix is claimed. The actual runtime packages are now3.5.10-1~deb13u1. Retain this finding from the selected scanner snapshot and require the same measured OpenSSL linkage/load exclusions; this assessment does not infer a package fix from its version.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "opensslNotLinkedInMedia",
+        "opensslNotLoadedInWorkload"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://openssl-library.org/news/secadv/20261201.txt",
+        "https://github.com/CVEProject/cvelistV5/blob/e700029c570a261697e8ad9c9393d6a1b62e9f86/cves/2026/120xxx/CVE-2026-120666.json",
+        "https://security-tracker.debian.org/tracker/CVE-2026-120666"
+      ],
+      "vendorEvidenceSha256": "c04be8561753681575ec780b41e3cec7074b9ab18cd69418546d4eddc127d93b"
     }
   ],
   "limits": [
