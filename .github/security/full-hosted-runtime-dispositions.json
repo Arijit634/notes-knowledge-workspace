@@ -7,37 +7,6 @@
   "productionSourceSha256": "aca86457a9f0fdb0905ee6c4c7277d0fe682c6f512e47fb9c86411ee1216cf68",
   "findings": [
     {
-      "VulnerabilityID": "CVE-2026-76642",
-      "PkgName": "bsdutils",
-      "InstalledVersion": "1:2.39.3-9ubuntu6.6",
-      "FixedVersion": null,
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-      "kind": "unreachable-precondition",
-      "rationale": "This mount-helper/post-mount-hook escalation requires a privileged mount operation. The mount/nsenter programs are removed, no setuid/setgid file remains, and no application or worker receives mount privilege or an arbitrary command interface. Shared util-linux libraries remain inventoried; the vulnerable command/privileged hook path is unavailable.",
-      "requiredControls": [
-        "numericUnprivilegedImage",
-        "setuidSetgidAbsent",
-        "nativeStartupQualified",
-        "ownerAndCsrfQualified",
-        "publicPrivateSeparationQualified",
-        "mountAbsent",
-        "nsenterAbsent"
-      ],
-      "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
-      "expiresOn": "2026-12-07",
-      "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
-        "https://security-tracker.debian.org/tracker/data/json",
-        "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
-      ],
-      "vendorEvidenceSha256": "4192a7b0e72c3f6282e4891f251a0821bd4889f7938fa84ad08808ccf94c13c6"
-    },
-    {
       "VulnerabilityID": "CVE-2026-102473",
       "PkgName": "dash",
       "InstalledVersion": "0.5.12-6ubuntu5",
@@ -96,37 +65,6 @@
         "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2026/UBUNTU-CVE-2026-102474.json"
       ],
       "vendorEvidenceSha256": "8df9572cde46a3eaeb94f6b6ecbb28dcd2769633a0df8e45a894958becb9257b"
-    },
-    {
-      "VulnerabilityID": "CVE-2026-76642",
-      "PkgName": "libblkid1",
-      "InstalledVersion": "2.39.3-9ubuntu6.6",
-      "FixedVersion": null,
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-      "kind": "unreachable-precondition",
-      "rationale": "This mount-helper/post-mount-hook escalation requires a privileged mount operation. The mount/nsenter programs are removed, no setuid/setgid file remains, and no application or worker receives mount privilege or an arbitrary command interface. Shared util-linux libraries remain inventoried; the vulnerable command/privileged hook path is unavailable.",
-      "requiredControls": [
-        "numericUnprivilegedImage",
-        "setuidSetgidAbsent",
-        "nativeStartupQualified",
-        "ownerAndCsrfQualified",
-        "publicPrivateSeparationQualified",
-        "mountAbsent",
-        "nsenterAbsent"
-      ],
-      "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
-      "expiresOn": "2026-12-07",
-      "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
-        "https://security-tracker.debian.org/tracker/data/json",
-        "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
-      ],
-      "vendorEvidenceSha256": "4192a7b0e72c3f6282e4891f251a0821bd4889f7938fa84ad08808ccf94c13c6"
     },
     {
       "VulnerabilityID": "CVE-2025-29481",
@@ -340,37 +278,6 @@
       "vendorEvidenceSha256": "0596f75a78c58b6896bfb2d3886017a8f22dc7dcff8623825a6c53c29f13ca03"
     },
     {
-      "VulnerabilityID": "CVE-2026-76642",
-      "PkgName": "libmount1",
-      "InstalledVersion": "2.39.3-9ubuntu6.6",
-      "FixedVersion": null,
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-      "kind": "unreachable-precondition",
-      "rationale": "This mount-helper/post-mount-hook escalation requires a privileged mount operation. The mount/nsenter programs are removed, no setuid/setgid file remains, and no application or worker receives mount privilege or an arbitrary command interface. Shared util-linux libraries remain inventoried; the vulnerable command/privileged hook path is unavailable.",
-      "requiredControls": [
-        "numericUnprivilegedImage",
-        "setuidSetgidAbsent",
-        "nativeStartupQualified",
-        "ownerAndCsrfQualified",
-        "publicPrivateSeparationQualified",
-        "mountAbsent",
-        "nsenterAbsent"
-      ],
-      "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
-      "expiresOn": "2026-12-07",
-      "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
-        "https://security-tracker.debian.org/tracker/data/json",
-        "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
-      ],
-      "vendorEvidenceSha256": "4192a7b0e72c3f6282e4891f251a0821bd4889f7938fa84ad08808ccf94c13c6"
-    },
-    {
       "VulnerabilityID": "CVE-2025-27091",
       "PkgName": "libopenh264-8",
       "InstalledVersion": "2.6.0+dfsg-2nkw1",
@@ -400,37 +307,6 @@
         "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2025/UBUNTU-CVE-2025-27091.json"
       ],
       "vendorEvidenceSha256": "11534eb5b357e6f94b12644538a52e5e31d3d0dad1b6e09fd2e2fbc6b3eefd12"
-    },
-    {
-      "VulnerabilityID": "CVE-2026-76642",
-      "PkgName": "libsmartcols1",
-      "InstalledVersion": "2.39.3-9ubuntu6.6",
-      "FixedVersion": null,
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-      "kind": "unreachable-precondition",
-      "rationale": "This mount-helper/post-mount-hook escalation requires a privileged mount operation. The mount/nsenter programs are removed, no setuid/setgid file remains, and no application or worker receives mount privilege or an arbitrary command interface. Shared util-linux libraries remain inventoried; the vulnerable command/privileged hook path is unavailable.",
-      "requiredControls": [
-        "numericUnprivilegedImage",
-        "setuidSetgidAbsent",
-        "nativeStartupQualified",
-        "ownerAndCsrfQualified",
-        "publicPrivateSeparationQualified",
-        "mountAbsent",
-        "nsenterAbsent"
-      ],
-      "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
-      "expiresOn": "2026-12-07",
-      "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
-        "https://security-tracker.debian.org/tracker/data/json",
-        "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
-      ],
-      "vendorEvidenceSha256": "4192a7b0e72c3f6282e4891f251a0821bd4889f7938fa84ad08808ccf94c13c6"
     },
     {
       "VulnerabilityID": "CVE-2026-40228",
@@ -493,37 +369,6 @@
       "vendorEvidenceSha256": "96186175643f61ad0c5309f33b516ca8088739f240a0278598913c2c94873162"
     },
     {
-      "VulnerabilityID": "CVE-2026-76642",
-      "PkgName": "libuuid1",
-      "InstalledVersion": "2.39.3-9ubuntu6.6",
-      "FixedVersion": null,
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-      "kind": "unreachable-precondition",
-      "rationale": "This mount-helper/post-mount-hook escalation requires a privileged mount operation. The mount/nsenter programs are removed, no setuid/setgid file remains, and no application or worker receives mount privilege or an arbitrary command interface. Shared util-linux libraries remain inventoried; the vulnerable command/privileged hook path is unavailable.",
-      "requiredControls": [
-        "numericUnprivilegedImage",
-        "setuidSetgidAbsent",
-        "nativeStartupQualified",
-        "ownerAndCsrfQualified",
-        "publicPrivateSeparationQualified",
-        "mountAbsent",
-        "nsenterAbsent"
-      ],
-      "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
-      "expiresOn": "2026-12-07",
-      "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
-        "https://security-tracker.debian.org/tracker/data/json",
-        "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
-      ],
-      "vendorEvidenceSha256": "4192a7b0e72c3f6282e4891f251a0821bd4889f7938fa84ad08808ccf94c13c6"
-    },
-    {
       "VulnerabilityID": "CVE-2024-56433",
       "PkgName": "login",
       "InstalledVersion": "1:4.13+dfsg1-4ubuntu3.2",
@@ -552,37 +397,6 @@
         "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2024/UBUNTU-CVE-2024-56433.json"
       ],
       "vendorEvidenceSha256": "07fe662637436d5df5b343f31350f8aaf6f098a5a3518222af3ba214d3422801"
-    },
-    {
-      "VulnerabilityID": "CVE-2026-76642",
-      "PkgName": "mount",
-      "InstalledVersion": "2.39.3-9ubuntu6.6",
-      "FixedVersion": null,
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-      "kind": "unreachable-precondition",
-      "rationale": "This mount-helper/post-mount-hook escalation requires a privileged mount operation. The mount/nsenter programs are removed, no setuid/setgid file remains, and no application or worker receives mount privilege or an arbitrary command interface. Shared util-linux libraries remain inventoried; the vulnerable command/privileged hook path is unavailable.",
-      "requiredControls": [
-        "numericUnprivilegedImage",
-        "setuidSetgidAbsent",
-        "nativeStartupQualified",
-        "ownerAndCsrfQualified",
-        "publicPrivateSeparationQualified",
-        "mountAbsent",
-        "nsenterAbsent"
-      ],
-      "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
-      "expiresOn": "2026-12-07",
-      "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
-        "https://security-tracker.debian.org/tracker/data/json",
-        "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
-      ],
-      "vendorEvidenceSha256": "4192a7b0e72c3f6282e4891f251a0821bd4889f7938fa84ad08808ccf94c13c6"
     },
     {
       "VulnerabilityID": "CVE-2024-56433",
@@ -673,37 +487,6 @@
         "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2026/UBUNTU-CVE-2026-18508.json"
       ],
       "vendorEvidenceSha256": "12e305e04bfa6185aadff8d89d0327802beb6601fce6dac41811702b01cf21ea"
-    },
-    {
-      "VulnerabilityID": "CVE-2026-76642",
-      "PkgName": "util-linux",
-      "InstalledVersion": "2.39.3-9ubuntu6.6",
-      "FixedVersion": null,
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-76642",
-      "kind": "unreachable-precondition",
-      "rationale": "This mount-helper/post-mount-hook escalation requires a privileged mount operation. The mount/nsenter programs are removed, no setuid/setgid file remains, and no application or worker receives mount privilege or an arbitrary command interface. Shared util-linux libraries remain inventoried; the vulnerable command/privileged hook path is unavailable.",
-      "requiredControls": [
-        "numericUnprivilegedImage",
-        "setuidSetgidAbsent",
-        "nativeStartupQualified",
-        "ownerAndCsrfQualified",
-        "publicPrivateSeparationQualified",
-        "mountAbsent",
-        "nsenterAbsent"
-      ],
-      "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
-      "expiresOn": "2026-12-07",
-      "compensatingControls": "Require exact source, image, package, raw scan and every listed measured control; reject changed/new/expired or missing evidence.",
-      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/b9b5a497948ae9666169cc3b653107d32fba085d/osv/cve/2026/UBUNTU-CVE-2026-76642.json",
-        "https://security-tracker.debian.org/tracker/data/json",
-        "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2026/UBUNTU-CVE-2026-76642.json"
-      ],
-      "vendorEvidenceSha256": "4192a7b0e72c3f6282e4891f251a0821bd4889f7938fa84ad08808ccf94c13c6"
     },
     {
       "VulnerabilityID": "CVE-2026-121876",
