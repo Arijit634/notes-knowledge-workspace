@@ -14,6 +14,7 @@ PEM_INFO={'PEM_X509_INFO_read_bio_ex','PEM_X509_INFO_read_bio',
 
 def references(output):
     regex=set();wide=set();file_streams=set();glob=set();seccomp=set();pem_info=set()
+    expat=set();zstd=set();lzma=set()
     for line in output.splitlines():
         found=re.search(r'\bUND\s+(\S+)',line)
         if not found:continue
@@ -23,13 +24,17 @@ def references(output):
         if name in ('glob','glob64','globfree','globfree64'):glob.add(name)
         if name.startswith('seccomp_'):seccomp.add(name)
         if name in PEM_INFO:pem_info.add(name)
+        if name.startswith('XML_'):expat.add(name)
+        if name.startswith('ZSTD_'):zstd.add(name)
+        if name.startswith('lzma_'):lzma.add(name)
         # Filebuf construction/vtables and desynchronizing standard streams can
         # reach PR118099. Keep ABI namespaces/version suffixes conservative.
         if name.startswith('_Z') and any(part in name for part in (
                 'basic_filebuf','basic_fstream','basic_ifstream','basic_ofstream',
                 'sync_with_stdio')):file_streams.add(name)
     return dict(regex=sorted(regex),wideScanf=sorted(wide),cxxFileStreams=sorted(file_streams),
-        glob=sorted(glob),seccomp=sorted(seccomp),pemInfoReaders=sorted(pem_info))
+        glob=sorted(glob),seccomp=sorted(seccomp),pemInfoReaders=sorted(pem_info),
+        expat=sorted(expat),zstd=sorted(zstd),lzma=sorted(lzma))
 
 def command(*args):
     result=subprocess.run(args,capture_output=True,timeout=90)
@@ -112,6 +117,11 @@ def audit(image,container,jar,directory,architecture,full,inspect):
         globImportAuditVersion=1,globConsumers=[r for r in records if r['glob']],
         seccompImportAuditVersion=1,seccompConsumers=[r for r in records if r['seccomp']],
         pemInfoImportAuditVersion=1,pemInfoConsumers=[r for r in records if r['pemInfoReaders']],
+        expatImportAuditVersion=1,expatConsumers=[r for r in records if r['expat']],
+        zstdImportAuditVersion=1,zstdConsumers=[r for r in records if r['zstd']],
+        linkageMentionsZstd='libzstd.so' in linkage,
+        lzmaImportAuditVersion=1,lzmaConsumers=[r for r in records if r['lzma']],
+        linkageMentionsLzma='liblzma.so' in linkage,
         linkageMentionsLibseccomp='libseccomp.so' in linkage,
         supervisorScriptMatchesSource=supervisor_matches,
         absentOptionalDesktopDependencies=missing,

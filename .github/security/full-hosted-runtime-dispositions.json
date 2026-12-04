@@ -4,7 +4,7 @@
   "architectures": [
     "amd64"
   ],
-  "productionSourceSha256": "65a29a110b6f93226095436e448fd608b4891948a04f5a65bf4f3a99fc300fd1",
+  "productionSourceSha256": "aca86457a9f0fdb0905ee6c4c7277d0fe682c6f512e47fb9c86411ee1216cf68",
   "findings": [
     {
       "VulnerabilityID": "CVE-2026-76642",
@@ -1199,39 +1199,6 @@
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed."
     },
     {
-      "VulnerabilityID": "CVE-2026-137992",
-      "PkgName": "libexpat1",
-      "InstalledVersion": "2.10.0-0nkw4",
-      "FixedVersion": null,
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-137992",
-      "kind": "upstream-fixed",
-      "rationale": "Backport the exact maintainer-proposed upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc onto Expat2.10.0. The upstream PR1537 is open, not a released fix. The build first reproduces duplicate non-ID declaration growth without this patch, then requires bounded allocations and first-declaration semantics with it, plus the full upstream suite. Package revision0nkw4 identifies this additional patch.",
-      "requiredControls": [
-        "numericUnprivilegedImage",
-        "setuidSetgidAbsent",
-        "nativeStartupQualified",
-        "ownerAndCsrfQualified",
-        "expat210BackportVerified",
-        "expatAttributeDeduplicationVerified",
-        "publicPrivateSeparationQualified"
-      ],
-      "references": [
-        "https://github.com/CVEProject/cvelistV5/blob/f7eec5e1236b9a6bf77af0a1841bd048c012e8c3/cves/2026/137xxx/CVE-2026-137992.json",
-        "https://github.com/libexpat/libexpat/pull/1537",
-        "https://github.com/libexpat/libexpat/commit/accaab524822d6191bc2ddbeeb7f01e0a56c37fc",
-        "https://security-tracker.debian.org/tracker/data/json",
-        "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2026/UBUNTU-CVE-2026-137992.json"
-      ],
-      "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
-      "expiresOn": "2026-12-07",
-      "compensatingControls": "Require the exact source/package/image, all named measured controls and regression provenance. Preserve the original scanner findings and severities; missing, changed or expired evidence blocks release.",
-      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "2e3cdb455231c626c083017a63e02c5c4abe85326409ef0cdefc8a2ddc6eb3c5"
-    },
-    {
       "kind": "unreachable-precondition",
       "rationale": "The raw-certificate-list allocation failure requires a GnuTLS TLS peer. The exact full bundle linkage must show GnuTLS is not linked into Nginx, Redis, the JVM or FFmpeg. TLS is provided by the managed edge and the JDK, with native media networking disabled. The installed GnuTLS package remains inventoried and is not declared fixed.",
       "requiredControls": [
@@ -1284,37 +1251,6 @@
       "references": [
         "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2026/UBUNTU-CVE-2026-127040.json",
         "https://github.com/CVEProject/cvelistV5/blob/8bc83bbc5b1e38ccd398d25762649341dbebf8f1/cves/2026/127xxx/CVE-2026-127040.json"
-      ],
-      "reviewedOn": "2026-12-01",
-      "expiresOn": "2026-12-07",
-      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed."
-    },
-    {
-      "kind": "unreachable-precondition",
-      "rationale": "The use-after-free requires an application passing an existing non-NULL stack into the PEM_X509_INFO_read family and reusing it after a failed read. Require exact selected-runtime and embedded-JNI import inspection showing no imported reader in that family; a new or missing consumer blocks the assessment. Media OpenSSL is disabled and Nginx is HTTP-only with no certificate configuration. The retained OpenSSL library/package is not claimed absent or fixed.",
-      "requiredControls": [
-        "numericUnprivilegedImage",
-        "setuidSetgidAbsent",
-        "nativeStartupQualified",
-        "ownerAndCsrfQualified",
-        "publicPrivateSeparationQualified",
-        "opensslPemInfoNotReferenced",
-        "opensslNotLinkedInMedia",
-        "nginxTlsEarlyDataUnavailable"
-      ],
-      "owner": "repository-maintainers",
-      "compensatingControls": "Require exact source, installed package, raw scan and every measured control. Reject unknown consumers, missing evidence, changed identities or expired review.",
-      "VulnerabilityID": "CVE-2026-107493",
-      "PkgName": "libssl3t64",
-      "InstalledVersion": "3.0.13-0ubuntu3.16",
-      "FixedVersion": null,
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107493",
-      "vendorEvidenceSha256": "bd3cefc74e19e10be1c0bf27ccbee77bf3ee37d4dac803aa28fbff4e3d8bf2f3",
-      "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2026/UBUNTU-CVE-2026-107493.json",
-        "https://github.com/CVEProject/cvelistV5/blob/8bc83bbc5b1e38ccd398d25762649341dbebf8f1/cves/2026/107xxx/CVE-2026-107493.json"
       ],
       "reviewedOn": "2026-12-01",
       "expiresOn": "2026-12-07",
@@ -1381,35 +1317,32 @@
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed."
     },
     {
+      "VulnerabilityID": "CVE-2026-124851",
+      "PkgName": "libzstd1",
+      "InstalledVersion": "1.5.5+dfsg2-2build1.1",
+      "FixedVersion": null,
+      "Severity": "MEDIUM",
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-124851",
       "kind": "unreachable-precondition",
-      "rationale": "The use-after-free requires an application passing an existing non-NULL stack into the PEM_X509_INFO_read family and reusing it after a failed read. Require exact selected-runtime and embedded-JNI import inspection showing no imported reader in that family; a new or missing consumer blocks the assessment. Media OpenSSL is disabled and Nginx is HTTP-only with no certificate configuration. The retained OpenSSL library/package is not claimed absent or fixed.",
+      "rationale": "The issue requires attacker-controlled Zstandard decompression with observable output and a reused internal buffer. This application has no Zstandard input path. Require the complete selected ELF/JNI import audit to contain no ZSTD consumer and the runtime linkage closure to contain no libzstd. The installed library remains reported as affected; any newly linked or imported consumer blocks this assessment.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
         "nativeStartupQualified",
         "ownerAndCsrfQualified",
-        "publicPrivateSeparationQualified",
-        "opensslPemInfoNotReferenced",
-        "opensslNotLinkedInMedia",
-        "nginxTlsEarlyDataUnavailable"
+        "libzstdNotReferenced"
       ],
       "owner": "repository-maintainers",
-      "compensatingControls": "Require exact source, installed package, raw scan and every measured control. Reject unknown consumers, missing evidence, changed identities or expired review.",
-      "VulnerabilityID": "CVE-2026-107493",
-      "PkgName": "openssl",
-      "InstalledVersion": "3.0.13-0ubuntu3.16",
-      "FixedVersion": null,
-      "Severity": "MEDIUM",
-      "Status": "affected",
-      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-107493",
-      "vendorEvidenceSha256": "bd3cefc74e19e10be1c0bf27ccbee77bf3ee37d4dac803aa28fbff4e3d8bf2f3",
-      "references": [
-        "https://github.com/canonical/ubuntu-security-notices/blob/7ce2d65ae6c2e51a9529fa7304d5fee0ed8cd5dd/osv/cve/2026/UBUNTU-CVE-2026-107493.json",
-        "https://github.com/CVEProject/cvelistV5/blob/8bc83bbc5b1e38ccd398d25762649341dbebf8f1/cves/2026/107xxx/CVE-2026-107493.json"
-      ],
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
-      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed."
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://github.com/CVEProject/cvelistV5/blob/e700029c570a261697e8ad9c9393d6a1b62e9f86/cves/2026/124xxx/CVE-2026-124851.json",
+        "https://security-tracker.debian.org/tracker/CVE-2026-124851"
+      ],
+      "vendorEvidenceSha256": "3630cf9b91fa3e78558f9b599f297eaaa8f1283c2448d16bb5f829cfabaa8b9b"
     }
   ]
 }

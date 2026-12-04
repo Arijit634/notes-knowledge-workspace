@@ -97,7 +97,8 @@ def validate_media_library_abi(abi):
 
 
 def production_fingerprint():
-    paths=['src/main','pom.xml','frontend','.github/scripts','.github/deploy','.github/workflows']
+    paths=['src/main','pom.xml','frontend','.github/scripts','.github/deploy','.github/workflows',
+        '.github/security/trivy-database.json']
     rows=command('git','ls-tree','-r','-z','HEAD','--',*paths).split(b'\0')
     entries=[]
     for row in rows:
@@ -116,7 +117,7 @@ def production_fingerprint():
         digest.update(path+b'\0'+size.to_bytes(8,'big')+data)
     require(offset==len(raw),'unexpected_source_blob_output')
     return dict(sha256=digest.hexdigest(),files=len(entries),scope=paths,
-        policyDirectoryExcluded=True,internalFilesExcluded=True)
+        dispositionPoliciesExcluded=True,internalFilesExcluded=True)
 
 def main():
     parser=argparse.ArgumentParser()

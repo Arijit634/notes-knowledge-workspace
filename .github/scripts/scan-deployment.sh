@@ -9,8 +9,8 @@ cache="$3"
 test ! -e "$security"
 mkdir -p "$security" "$cache"
 scanner='ghcr.io/aquasecurity/trivy:0.75.0@sha256:af6acf9a6b85dfe389a1941505c0ce9efef52a4719635e1a962f022a3d855daa'
-database_flags=()
-if test -f "$cache/db/metadata.json"; then database_flags+=(--skip-db-update); fi
+database_arguments="$(python3 .github/scripts/scanner-database.py --cache "$cache")"
+mapfile -t database_flags <<< "$database_arguments"
 if test -f "$cache/java-db/metadata.json"; then database_flags+=(--skip-java-db-update); fi
 scan_result=0
 docker run --rm --memory=2g --cpus=2 -v /var/run/docker.sock:/var/run/docker.sock:ro \
@@ -18,7 +18,7 @@ docker run --rm --memory=2g --cpus=2 -v /var/run/docker.sock:/var/run/docker.soc
   "${database_flags[@]}" --timeout 5m --scanners vuln,secret,misconfig --image-config-scanners misconfig,secret \
   --list-all-pkgs --exit-code 1 --format json --output /evidence/raw-scan.json "$deployment" || scan_result=$?
 SCAN_RESULT="$scan_result" python3 - "$security" "$deployment" "$scanner" "$cache" <<'PY'
-import collections,hashlib,json,os,pathlib,sys
+import collections,hashlib,importlib.util,json,os,pathlib,sys
 root=pathlib.Path(sys.argv[1]); raw=root/'raw-scan.json'
 assert raw.is_file(), 'Scanner infrastructure failed; missing evidence is not zero findings'
 data=json.loads(raw.read_text()); vulnerabilities=[]; secrets=[]; misconfigurations=[]; java_packages=0; os_packages=0
@@ -40,7 +40,11 @@ assert java_packages>=200 and os_packages>0, 'Packaged Java/OS scan coverage mis
 db_path=pathlib.Path(sys.argv[4])/'db'/'metadata.json'
 assert db_path.is_file(), 'Vulnerability database metadata missing'
 database=json.loads(db_path.read_text())
+spec=importlib.util.spec_from_file_location('scanner_database',pathlib.Path('.github/scripts/scanner-database.py'))
+database_module=importlib.util.module_from_spec(spec);spec.loader.exec_module(database_module)
+chosen=database_module.bind_cache(pathlib.Path(sys.argv[4]))
 receipt=dict(releaseSecurity=True,image=sys.argv[2],scanner=sys.argv[3],scanExit=int(os.environ['SCAN_RESULT']),
+    databaseReference=chosen['reference'],databasePolicySha256=chosen['policySha256'],
     database={k:database.get(k) for k in ('Version','UpdatedAt','NextUpdate','DownloadedAt')},
     javaPackagesAnalyzed=java_packages,osPackagesAnalyzed=os_packages,recognizedOs=recognized_os,
     javaVulnerabilityCount=sum(len(item.get('Vulnerabilities',[])) for item in data.get('Results',[]) if item.get('Type')=='jar'),
@@ -54,6 +58,9 @@ raw.unlink() # Raw matches never leave this controlled ephemeral scan boundary.
 print(json.dumps(receipt))
 assert not secrets, 'Potential secret finding: STOP AND REVIEW; no match values were published'
 PY
+database_arguments="$(python3 .github/scripts/scanner-database.py --cache "$cache")"
+mapfile -t database_flags <<< "$database_arguments"
+if test -f "$cache/java-db/metadata.json"; then database_flags+=(--skip-java-db-update); fi
 docker run --rm --memory=2g --cpus=2 -v /var/run/docker.sock:/var/run/docker.sock:ro \
   -v "$security:/evidence" -v "$cache:/root/.cache/trivy" "$scanner" image \
   "${database_flags[@]}" --timeout 5m --format cyclonedx --output /evidence/deployment.cdx.json "$deployment"

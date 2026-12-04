@@ -5,7 +5,7 @@
     "amd64",
     "arm64"
   ],
-  "productionSourceSha256": "65a29a110b6f93226095436e448fd608b4891948a04f5a65bf4f3a99fc300fd1",
+  "productionSourceSha256": "aca86457a9f0fdb0905ee6c4c7277d0fe682c6f512e47fb9c86411ee1216cf68",
   "findings": [
     {
       "VulnerabilityID": "CVE-2011-3374",
@@ -6441,11 +6441,11 @@
       "PkgName": "libexpat1",
       "InstalledVersion": "2.10.0-0nkw4",
       "FixedVersion": null,
-      "Severity": "MEDIUM",
+      "Severity": "HIGH",
       "Status": "affected",
       "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-137992",
       "kind": "upstream-fixed",
-      "rationale": "Backport the exact maintainer-proposed upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc onto Expat2.10.0. The upstream PR1537 is open, not a released fix. The build first reproduces duplicate non-ID declaration growth without this patch, then requires bounded allocations and first-declaration semantics with it, plus the full upstream suite. Package revision0nkw4 identifies this additional patch.",
+      "rationale": "Backport the exact merged upstream commit accaab524822d6191bc2ddbeeb7f01e0a56c37fc onto Expat2.10.0. PR1537 merged on 2026-11-30; the pinned2.10 release does not contain this fix. The build reproduces duplicate non-ID declaration growth without the patch, then requires bounded allocations and first-declaration semantics with it, plus the full upstream suite. Revision0nkw4 identifies the actual backport; retain the scanner HIGH severity.",
       "requiredControls": [
         "numericUnprivilegedImage",
         "setuidSetgidAbsent",
@@ -6461,11 +6461,11 @@
         "https://security-tracker.debian.org/tracker/data/json"
       ],
       "owner": "repository-maintainers",
-      "reviewedOn": "2026-12-01",
+      "reviewedOn": "2026-12-04",
       "expiresOn": "2026-12-07",
       "compensatingControls": "Require the exact source/package/image, all named measured controls and regression provenance. Preserve the original scanner findings and severities; missing, changed or expired evidence blocks release.",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed.",
-      "vendorEvidenceSha256": "d84e6d6b632967ccd6902fb11eba81d15f63db5b58a9817beeb9cc51f80b60ca"
+      "vendorEvidenceSha256": "e4a1e16994b59fe242665defe509126af3a1d9266f781e0890e07745f9a9701d"
     },
     {
       "VulnerabilityID": "CVE-2026-137898",
@@ -6617,6 +6617,210 @@
       "reviewedOn": "2026-12-01",
       "expiresOn": "2026-12-07",
       "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh exact-source scans, both native architectures and full workload before promotion. Package fixes require the pinned source/backport and actual regression proof; no distro-wide fix is claimed."
+    },
+    {
+      "VulnerabilityID": "CVE-2026-141595",
+      "PkgName": "libexpat1",
+      "InstalledVersion": "2.10.0-0nkw4",
+      "Severity": "UNKNOWN",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-141595",
+      "kind": "unreachable-precondition",
+      "rationale": "The issue requires attacker-controlled XML and internal DTD/default-attribute or CDATA/parser-suspension behavior. Product uploads do not include XML/SVG. Require every selected runtime and embedded JNI Expat consumer to be Fontconfig only, reading bounded root-owned configuration under the fixed locale; reject any other XML consumer. XML command-line readers remain absent. This is an input-reachability assessment, not a library fix.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "expatFontConfigurationOnly",
+        "xmlwfAbsent",
+        "xmlwfLocalAbsent",
+        "xmlwfInventoryAbsent"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://github.com/CVEProject/cvelistV5/blob/e700029c570a261697e8ad9c9393d6a1b62e9f86/cves/2026/141xxx/CVE-2026-141595.json",
+        "https://security-tracker.debian.org/tracker/CVE-2026-141595"
+      ],
+      "vendorEvidenceSha256": "e212cd61d7ab25401a1234a0b591864ad076a0ba634849db80e88ae55877d641"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-141596",
+      "PkgName": "libexpat1",
+      "InstalledVersion": "2.10.0-0nkw4",
+      "Severity": "UNKNOWN",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-141596",
+      "kind": "unreachable-precondition",
+      "rationale": "The issue requires attacker-controlled XML and internal DTD/default-attribute or CDATA/parser-suspension behavior. Product uploads do not include XML/SVG. Require every selected runtime and embedded JNI Expat consumer to be Fontconfig only, reading bounded root-owned configuration under the fixed locale; reject any other XML consumer. XML command-line readers remain absent. This is an input-reachability assessment, not a library fix.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "expatFontConfigurationOnly",
+        "xmlwfAbsent",
+        "xmlwfLocalAbsent",
+        "xmlwfInventoryAbsent"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://github.com/CVEProject/cvelistV5/blob/e700029c570a261697e8ad9c9393d6a1b62e9f86/cves/2026/141xxx/CVE-2026-141596.json",
+        "https://security-tracker.debian.org/tracker/CVE-2026-141596"
+      ],
+      "vendorEvidenceSha256": "1e419d8384f3b05540ce58a24697cfa0483a4cc946c6ab7c11125dc7d14c041e"
+    },
+    {
+      "VulnerabilityID": "TEMP-0000000-071C74",
+      "PkgName": "liblzma5",
+      "InstalledVersion": "5.8.1-1+deb13u2",
+      "Severity": "UNKNOWN",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0000000-071C74",
+      "kind": "unreachable-precondition",
+      "rationale": "The upstream issue concerns liblzma threaded encoder reinitialization, x86 filter or LZMA2 encoder state. The application exposes no XZ/LZMA operation. Require no lzma API imports across the selected ELF/JNI inventory and no liblzma in the runtime linkage closure. The installed library remains affected with UNKNOWN scanner severity; any consumer or missing audit blocks the assessment.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "liblzmaNotReferenced"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-071C74",
+        "https://github.com/tukaani-project/xz/security/advisories/GHSA-vhhh-g38j-pr8q"
+      ],
+      "vendorEvidenceSha256": "faf916d331028f361610f1f88bbdcf18fe0c6353faf2b6eb11b0dc2342834d55"
+    },
+    {
+      "VulnerabilityID": "TEMP-0000000-6EAC3E",
+      "PkgName": "liblzma5",
+      "InstalledVersion": "5.8.1-1+deb13u2",
+      "Severity": "UNKNOWN",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0000000-6EAC3E",
+      "kind": "unreachable-precondition",
+      "rationale": "The upstream issue concerns liblzma threaded encoder reinitialization, x86 filter or LZMA2 encoder state. The application exposes no XZ/LZMA operation. Require no lzma API imports across the selected ELF/JNI inventory and no liblzma in the runtime linkage closure. The installed library remains affected with UNKNOWN scanner severity; any consumer or missing audit blocks the assessment.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "liblzmaNotReferenced"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-6EAC3E",
+        "https://github.com/tukaani-project/xz/security/advisories/GHSA-6237-3fq8-r2hg"
+      ],
+      "vendorEvidenceSha256": "5bf1796c916ca144c5b594451349f503fd3dd3f1b2d02c2d2e9b7127c3f6bd44"
+    },
+    {
+      "VulnerabilityID": "TEMP-0000000-BA0480",
+      "PkgName": "liblzma5",
+      "InstalledVersion": "5.8.1-1+deb13u2",
+      "Severity": "UNKNOWN",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://security-tracker.debian.org/tracker/TEMP-0000000-BA0480",
+      "kind": "unreachable-precondition",
+      "rationale": "The upstream issue concerns liblzma threaded encoder reinitialization, x86 filter or LZMA2 encoder state. The application exposes no XZ/LZMA operation. Require no lzma API imports across the selected ELF/JNI inventory and no liblzma in the runtime linkage closure. The installed library remains affected with UNKNOWN scanner severity; any consumer or missing audit blocks the assessment.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "liblzmaNotReferenced"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-BA0480",
+        "https://github.com/tukaani-project/xz/security/advisories/GHSA-jvh7-x64f-69mg"
+      ],
+      "vendorEvidenceSha256": "7e50bd8972da2078032660524b973fbcd214975642ed5ff9a60c735eac68fb99"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-120666",
+      "PkgName": "libssl3t64",
+      "InstalledVersion": "3.5.9-1~deb13u1",
+      "Severity": "LOW",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-120666",
+      "kind": "unreachable-precondition",
+      "rationale": "The flaw requires OpenSSL AES-SIV EVP calls that submit additional authenticated data after plaintext. Application cryptography uses JDK providers, not this OpenSSL EVP interface. Require media to be built without OpenSSL, no OpenSSL media linkage and observed absence from the qualified Java workload. Retain affected OS packages and the original LOW finding; no package fix is claimed.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "opensslNotLinkedInMedia",
+        "opensslNotLoadedInWorkload"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://openssl-library.org/news/secadv/20261201.txt",
+        "https://github.com/CVEProject/cvelistV5/blob/e700029c570a261697e8ad9c9393d6a1b62e9f86/cves/2026/120xxx/CVE-2026-120666.json"
+      ],
+      "vendorEvidenceSha256": "125bcd629a9cfc3ee29308b4b6c61b36e7653acf0abaebfb8d91f588f6c62122"
+    },
+    {
+      "VulnerabilityID": "CVE-2026-120666",
+      "PkgName": "openssl-provider-legacy",
+      "InstalledVersion": "3.5.9-1~deb13u1",
+      "Severity": "LOW",
+      "FixedVersion": null,
+      "Status": "affected",
+      "PrimaryURL": "https://avd.aquasec.com/nvd/cve-2026-120666",
+      "kind": "unreachable-precondition",
+      "rationale": "The flaw requires OpenSSL AES-SIV EVP calls that submit additional authenticated data after plaintext. Application cryptography uses JDK providers, not this OpenSSL EVP interface. Require media to be built without OpenSSL, no OpenSSL media linkage and observed absence from the qualified Java workload. Retain affected OS packages and the original LOW finding; no package fix is claimed.",
+      "requiredControls": [
+        "numericUnprivilegedImage",
+        "setuidSetgidAbsent",
+        "nativeStartupQualified",
+        "ownerAndCsrfQualified",
+        "opensslNotLinkedInMedia",
+        "opensslNotLoadedInWorkload"
+      ],
+      "owner": "repository-maintainers",
+      "reviewedOn": "2026-12-04",
+      "expiresOn": "2026-12-07",
+      "compensatingControls": "Require exact source, image, package, raw scan and every named measured control; reject new, changed, expired or missing evidence. No finding is suppressed and no package fix is inferred.",
+      "remediationTarget": "Reassess vendor fixes and exact shipped applicability by 2026-12-07. Require fresh scans, both native architectures and the full workload before promotion.",
+      "references": [
+        "https://openssl-library.org/news/secadv/20261201.txt",
+        "https://github.com/CVEProject/cvelistV5/blob/e700029c570a261697e8ad9c9393d6a1b62e9f86/cves/2026/120xxx/CVE-2026-120666.json"
+      ],
+      "vendorEvidenceSha256": "125bcd629a9cfc3ee29308b4b6c61b36e7653acf0abaebfb8d91f588f6c62122"
     }
   ],
   "limits": [
